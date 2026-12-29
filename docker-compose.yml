@@ -1,0 +1,16 @@
+services:
+  solve:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: search-evolution-sandbox-app:1.0.0
+    network_mode: none
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./app:/app/app:rw
+    working_dir: /app
+    command: ["python3", "-m", "app.cli", "wireless headphones"]

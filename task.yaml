@@ -1,0 +1,28 @@
+name: search-evolution-sandbox-app
+version: 1.0.0
+description: Multi round evolution of a search and recommendation service, from core ranking to personalization, incremental indexing, and offline evaluation.
+difficulty: hard
+category: search-and-recommendation
+timeout_sec: 7200
+resources:
+  cpus: 2
+  memory_mb: 2048
+  storage_mb: 1024
+environment:
+  base_image: python:3.12.7-slim-bookworm
+  network: none
+  workspace: /app/app
+verifier:
+  tests_dir: /tests
+  entrypoint: python3 -m unittest discover -s tests -v
+solution:
+  solve_script: /solution/solve.sh
+milestones:
+  - id: M1
+    title: Core inverted index and BM25 ranking
+  - id: M2
+    title: Faceted filters, prefix matching, and typo tolerance
+  - id: M3
+    title: Personalization, diversity caps, and experiment bucketing
+  - id: M4
+    title: Incremental updates, snapshots, and evaluation metrics

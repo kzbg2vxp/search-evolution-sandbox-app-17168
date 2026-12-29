@@ -1,0 +1,9 @@
+.git
+tests
+solution
+checkpoints
+milestones
+qa_artifacts
+docs
+__pycache__
+*.pyc
