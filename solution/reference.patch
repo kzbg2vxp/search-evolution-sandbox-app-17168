@@ -1,0 +1,287 @@
+--- a/app/searchsvc.py
++++ b/app/searchsvc.py
+@@ -1,70 +1,225 @@
+-"""Baseline search service.
++"""Search and recommendation service, rounds one to four.
+ 
+-This is the shipped starting point: naive substring matching over titles and
+-bodies in catalog order. It predates the four requirement rounds described in
+-instruction.md and is expected to fail the grading suite.
++Inverted index with field weighted BM25 ranking, faceted filters, prefix and
++typo tolerant matching, decayed personalization, diversity caps, incremental
++updates with tombstones, snapshot restore, and offline ranking metrics.
++Standard library only, fully deterministic, no network or file access.
+ """
+ 
+ import hashlib
+ import math
+ import re
++from collections import Counter
+ 
++STOPWORDS = frozenset(
++    ["the", "a", "an", "and", "or", "of", "to", "in", "for", "on", "with"])
++TITLE_WEIGHT = 3.0
++TAG_WEIGHT = 2.0
++BODY_WEIGHT = 1.0
++K1 = 1.2
++B = 0.75
++PREFIX_MIN_LEN = 3
++PREFIX_FACTOR = 0.6
++TYPO_MIN_LEN = 5
++TYPO_FACTOR = 0.4
++HALF_LIFE_DAYS = 14.0
+ _TOKEN_RE = re.compile(r"[a-z0-9]+")
+ 
+ 
+ def tokenize(text):
+-    return _TOKEN_RE.findall((text or "").lower())
++    return [tok for tok in _TOKEN_RE.findall((text or "").lower())
++            if tok not in STOPWORDS and len(tok) >= 2]
++
++
++def _within_edit_one(a, b):
++    if abs(len(a) - len(b)) > 1:
++        return False
++    if a == b:
++        return True
++    if len(a) == len(b):
++        return sum(1 for x, y in zip(a, b) if x != y) == 1
++    short, long_ = (a, b) if len(a) < len(b) else (b, a)
++    i = j = edits = 0
++    while i < len(short) and j < len(long_):
++        if short[i] == long_[j]:
++            i += 1
++            j += 1
++        else:
++            edits += 1
++            j += 1
++            if edits > 1:
++                return False
++    return True
+ 
+ 
+ class SearchEngine:
+     def __init__(self, documents=None):
+         self.documents = {}
++        self._index = {}
++        self._doc_len = {}
+         for doc in documents or []:
+             self.add_document(doc)
+ 
++    def _weighted_terms(self, doc):
++        terms = Counter()
++        for tok in tokenize(doc.get("title", "")):
++            terms[tok] += TITLE_WEIGHT
++        for tag in doc.get("tags", []):
++            for tok in tokenize(tag):
++                terms[tok] += TAG_WEIGHT
++        for tok in tokenize(doc.get("body", "")):
++            terms[tok] += BODY_WEIGHT
++        return terms
++
+     def add_document(self, doc):
+-        self.documents[doc["id"]] = dict(doc)
++        doc = dict(doc)
++        if doc["id"] in self.documents:
++            self._deindex(doc["id"])
++        self.documents[doc["id"]] = doc
++        terms = self._weighted_terms(doc)
++        self._doc_len[doc["id"]] = sum(terms.values()) or 1.0
++        for term, weight in terms.items():
++            self._index.setdefault(term, {})[doc["id"]] = weight
++
++    def _deindex(self, doc_id):
++        old = self.documents.get(doc_id)
++        if old is None:
++            return
++        for term in self._weighted_terms(old):
++            posting = self._index.get(term, {})
++            posting.pop(doc_id, None)
++            if not posting:
++                self._index.pop(term, None)
++        self._doc_len.pop(doc_id, None)
+ 
+     def remove_document(self, doc_id):
+-        # Tombstone bookkeeping only; search does not consult it yet.
+         if doc_id in self.documents:
+-            self.documents[doc_id] = dict(self.documents[doc_id], _removed=True)
++            self._deindex(doc_id)
++            del self.documents[doc_id]
+ 
+     def update_document(self, doc):
+-        self.documents[doc["id"]] = dict(doc)
++        self.add_document(doc)
+ 
+     def _passes(self, doc, category, max_price_cents, tags_any):
+         if category is not None and doc.get("category") != category:
+             return False
++        if max_price_cents is not None and doc.get("price_cents", 0) > max_price_cents:
++            return False
++        if tags_any and not (set(doc.get("tags", [])) & set(tags_any)):
++            return False
+         return True
+ 
++    def _affinity(self, user_history, now_day):
++        category_aff = Counter()
++        tag_aff = Counter()
++        seen = set()
++        for event in user_history or []:
++            doc_id = event.get("doc_id")
++            seen.add(doc_id)
++            doc = self.documents.get(doc_id)
++            if doc is None:
++                continue
++            age = max(0, now_day - event.get("day", now_day))
++            decay = 0.5 ** (age / HALF_LIFE_DAYS)
++            category_aff[doc.get("category")] += decay
++            for tag in doc.get("tags", []):
++                tag_aff[tag] += decay * 0.5
++        return category_aff, tag_aff, seen
++
++    def _doc_affinity(self, doc, category_aff, tag_aff):
++        return (category_aff.get(doc.get("category"), 0.0)
++                + sum(tag_aff.get(tag, 0.0) for tag in doc.get("tags", [])))
++
++    def _freshness(self, doc, now_day):
++        age = max(0, now_day - doc.get("updated_day", 0))
++        return 1.0 + 0.1 * math.exp(-age / 30.0)
++
++    def _candidate_terms(self, token):
++        candidates = {}
++        if token in self._index:
++            candidates[token] = 1.0
++        for term in self._index:
++            if term == token:
++                continue
++            if len(token) >= PREFIX_MIN_LEN and term.startswith(token):
++                candidates[term] = max(candidates.get(term, 0.0), PREFIX_FACTOR)
++            elif len(token) >= TYPO_MIN_LEN and _within_edit_one(token, term):
++                candidates[term] = max(candidates.get(term, 0.0), TYPO_FACTOR)
++        return candidates
++
+     def search(self, query, limit=10, category=None, max_price_cents=None,
+                tags_any=None, user_history=None, now_day=0, diversity_cap=None):
+         if limit is None or limit <= 0:
+             return []
+-        needle = (query or "").strip().lower()
+-        results = []
+-        for doc in self.documents.values():
+-            if not self._passes(doc, category, max_price_cents, tags_any):
++        tokens = tokenize(query)
++        pool = [doc for doc in self.documents.values()
++                if self._passes(doc, category, max_price_cents, tags_any)]
++        if not tokens:
++            ordered = sorted(pool, key=lambda d: (-d.get("popularity", 0), d["id"]))
++            scored = [(doc, float(doc.get("popularity", 0))) for doc in ordered]
++            return self._select(scored, limit, diversity_cap)
++        total_docs = max(1, len(self.documents))
++        avg_len = (sum(self._doc_len.values()) / total_docs) if self._doc_len else 1.0
++        allowed = {doc["id"] for doc in pool}
++        scores = Counter()
++        for token in tokens:
++            for term, factor in self._candidate_terms(token).items():
++                posting = self._index.get(term, {})
++                df = len(posting)
++                idf = math.log(1.0 + (total_docs - df + 0.5) / (df + 0.5))
++                for doc_id, tf in posting.items():
++                    if doc_id not in allowed:
++                        continue
++                    norm = 1.0 - B + B * self._doc_len[doc_id] / avg_len
++                    scores[doc_id] += factor * idf * tf * (K1 + 1.0) / (tf + K1 * norm)
++        category_aff, tag_aff, _ = self._affinity(user_history, now_day)
++        scored = []
++        for doc_id, base in scores.items():
++            if base <= 0:
+                 continue
+-            haystack = (doc.get("title", "") + " " + doc.get("body", "")).lower()
+-            if needle and needle not in haystack:
++            doc = self.documents[doc_id]
++            affinity = self._doc_affinity(doc, category_aff, tag_aff)
++            personal = 1.0 + 0.25 * min(affinity, 3.0)
++            score = (base * self._freshness(doc, now_day) * personal
++                     + 0.05 * math.log1p(doc.get("popularity", 0)))
++            scored.append((doc, score))
++        scored.sort(key=lambda item: (-item[1], -item[0].get("popularity", 0),
++                                      item[0]["id"]))
++        return self._select(scored, limit, diversity_cap)
++
++    def _select(self, scored, limit, diversity_cap):
++        results = []
++        per_category = Counter()
++        for doc, score in scored:
++            if len(results) >= limit:
++                break
++            if diversity_cap is not None and per_category[doc.get("category")] >= diversity_cap:
+                 continue
+-            results.append({"id": doc["id"], "score": 1.0,
++            per_category[doc.get("category")] += 1
++            results.append({"id": doc["id"], "score": float(score),
+                             "category": doc.get("category")})
+-        return results[:limit]
++        return results
+ 
+     def recommend(self, user_history=None, limit=10, now_day=0):
+         if limit is None or limit <= 0:
+             return []
+-        ordered = sorted(self.documents.values(),
+-                         key=lambda d: (-d.get("popularity", 0), d["id"]))
+-        return [{"id": d["id"], "score": float(d.get("popularity", 0)),
+-                 "category": d.get("category")} for d in ordered[:limit]]
++        category_aff, tag_aff, seen = self._affinity(user_history, now_day)
++        scored = []
++        for doc in self.documents.values():
++            if doc["id"] in seen:
++                continue
++            affinity = self._doc_affinity(doc, category_aff, tag_aff)
++            score = (affinity + 0.01 * math.log1p(doc.get("popularity", 0))
++                     + 0.001 * self._freshness(doc, now_day))
++            scored.append((doc, score))
++        scored.sort(key=lambda item: (-item[1], -item[0].get("popularity", 0),
++                                      item[0]["id"]))
++        return self._select(scored, limit, None)
+ 
+     def snapshot(self):
+         return {"version": 1,
+-                "documents": [dict(d) for d in self.documents.values()]}
++                "documents": [dict(self.documents[key])
++                              for key in sorted(self.documents)]}
+ 
+     @classmethod
+     def restore(cls, state):
+@@ -73,22 +228,26 @@
+ 
+ def ab_variant(user_id, experiment):
+     digest = hashlib.sha256(("%s:%s" % (experiment, user_id)).encode()).hexdigest()
+-    return "treatment" if int(digest[:8], 16) % 2 == 0 else "control"
++    return "treatment" if int(digest[:8], 16) % 100 < 50 else "control"
+ 
+ 
+ def ndcg(ranked_ids, gains, k):
+     if not gains or k <= 0:
+         return 0.0
+-    dcg = sum(gains.get(doc_id, 0.0) for doc_id in ranked_ids[:k])
+-    ideal = sum(sorted(gains.values(), reverse=True)[:k])
++    dcg = sum(gains.get(doc_id, 0.0) / math.log2(rank + 2)
++              for rank, doc_id in enumerate(ranked_ids[:k]))
++    ideal = sum(gain / math.log2(rank + 2)
++                for rank, gain in enumerate(sorted(gains.values(), reverse=True)[:k]))
+     return dcg / ideal if ideal else 0.0
+ 
+ 
+ def mrr(ranked_ids, relevant):
+     relevant = set(relevant)
++    if not relevant:
++        return 0.0
+     for index, doc_id in enumerate(ranked_ids):
+         if doc_id in relevant:
+-            return 1.0 / index if index else 1.0
++            return 1.0 / (index + 1)
+     return 0.0
+ 
+ 
+@@ -96,4 +255,4 @@
+     relevant = set(relevant)
+     if not relevant or k <= 0:
+         return 0.0
+-    return len(set(ranked_ids[:k]) & relevant) / max(1, k)
++    return len(set(ranked_ids[:k]) & relevant) / len(relevant)
