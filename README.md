@@ -70,3 +70,25 @@ not present on the host.
 MIT, see `LICENSE` and `docs/LICENSE_PROVENANCE.md`. The only runtime
 dependency is the pinned CPython base image under PSF-2.0. There are no
 third party packages and no copyleft components.
+
+## Measured evidence
+
+1. Suite: 52 behavior tests. Baseline passes 24 and fails 28. Reference and
+   alternative implementations each pass all 52.
+2. Negative controls: 3 of 3 shortcut patches rejected, failing 32, 29, and
+   24 tests respectively.
+3. Mutation testing: 33 of 33 semantic mutants detected, detection rate
+   1.0000. See `qa_artifacts/mutation_report.json`.
+4. Relevance evaluation over 12 judged queries: baseline nDCG at 10 is
+   0.7686 with recall at 10 of 0.2500. Reference and alternative both reach
+   nDCG at 10 of 0.8333, MRR of 0.8333, and recall at 10 of 0.8333. See
+   `qa_artifacts/evaluation_report.json`.
+5. Scale benchmark: 5000 documents index in about 0.12 seconds, query p50
+   latency about 1.6 milliseconds and p95 about 2.2 milliseconds over 200
+   mixed queries, snapshot about 1.75 MB with exact restore match. See
+   `qa_artifacts/benchmark_report.json`.
+6. Milestone replay: M1 12 tests, M2 12, M3 8, M4 13, all passing against
+   the reference implementation.
+
+Operations detail, teardown, troubleshooting, and rollback live in
+`docs/RUNBOOK.md`.

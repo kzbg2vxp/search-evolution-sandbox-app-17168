@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "nodes": [
+    {
+      "id": "M1",
+      "title": "Core inverted index and BM25 ranking",
+      "checkpoint": "checkpoints/m1",
+      "test_class": "tests.test_searchsvc.TestM1CoreRanking"
+    },
+    {
+      "id": "M2",
+      "title": "Faceted filters, prefix matching, and typo tolerance",
+      "checkpoint": "checkpoints/m2",
+      "test_class": "tests.test_searchsvc.TestM2FiltersAndMatching"
+    },
+    {
+      "id": "M3",
+      "title": "Personalization, diversity caps, and experiment bucketing",
+      "checkpoint": "checkpoints/m3",
+      "test_class": "tests.test_searchsvc.TestM3PersonalizationDiversityExperiments"
+    },
+    {
+      "id": "M4",
+      "title": "Incremental updates, snapshots, and evaluation metrics",
+      "checkpoint": "checkpoints/m4",
+      "test_class": "tests.test_searchsvc.TestM4IncrementalSnapshotMetrics"
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M1",
+      "to": "M3"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M2",
+      "to": "M4"
+    },
+    {
+      "from": "M3",
+      "to": "M4"
+    }
+  ]
+}

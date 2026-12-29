@@ -1,0 +1,27 @@
+{
+  "generated_for": "search-evolution-sandbox-app 1.0.0",
+  "components": [
+    {
+      "name": "python base image",
+      "version": "3.12.7-slim-bookworm",
+      "spdx_license": "PSF-2.0",
+      "role": "pinned container runtime"
+    },
+    {
+      "name": "python standard library",
+      "version": "3.12.7",
+      "spdx_license": "PSF-2.0",
+      "role": "all application and test code"
+    },
+    {
+      "name": "search-evolution-sandbox-app",
+      "version": "1.0.0",
+      "spdx_license": "MIT",
+      "role": "task, application, tests, QA artifacts"
+    }
+  ],
+  "third_party_packages": [],
+  "copyleft_components": [],
+  "network_install_steps": [],
+  "notes": "Dockerfile performs no package installation. Provenance and the AI training and evaluation grant are in docs/LICENSE_PROVENANCE.md."
+}

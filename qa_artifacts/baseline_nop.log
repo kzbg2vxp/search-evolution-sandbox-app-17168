@@ -1,0 +1,395 @@
+log: baseline_nop.log
+scenario: unmodified baseline, suite must fail
+command: python3 -m unittest discover -s tests -v
+timestamp_utc: 2026-12-29T06:53:38Z
+exit_code: 1
+elapsed_sec: 0.20
+python: 3.12.3
+---
+test_no_forbidden_paths_or_network_modules (test_anti_cheat.TestAntiCheat.test_no_forbidden_paths_or_network_modules) ... ok
+test_no_hardcoded_catalog_ids (test_anti_cheat.TestAntiCheat.test_no_hardcoded_catalog_ids) ... ok
+test_no_unseeded_randomness_in_service (test_anti_cheat.TestAntiCheat.test_no_unseeded_randomness_in_service) ... ok
+test_search_is_deterministic_and_side_effect_free (test_anti_cheat.TestAntiCheat.test_search_is_deterministic_and_side_effect_free) ... ok
+test_catalog_search_returns_relevant_audio (test_searchsvc.TestCatalogAndCli.test_catalog_search_returns_relevant_audio) ... ok
+test_cli_prints_json_results (test_searchsvc.TestCatalogAndCli.test_cli_prints_json_results) ... FAIL
+test_seeded_catalog_is_deterministic_and_synthetic (test_searchsvc.TestCatalogAndCli.test_seeded_catalog_is_deterministic_and_synthetic) ... ok
+test_empty_and_stopword_query_popularity_order (test_searchsvc.TestM1CoreRanking.test_empty_and_stopword_query_popularity_order) ... FAIL
+test_limit_bounds_and_non_positive (test_searchsvc.TestM1CoreRanking.test_limit_bounds_and_non_positive) ... ok
+test_matching_more_query_terms_ranks_higher (test_searchsvc.TestM1CoreRanking.test_matching_more_query_terms_ranks_higher) ... ok
+test_non_matching_documents_excluded (test_searchsvc.TestM1CoreRanking.test_non_matching_documents_excluded) ... ok
+test_rare_term_outweighs_common_term (test_searchsvc.TestM1CoreRanking.test_rare_term_outweighs_common_term) ... ERROR
+test_result_shape_and_positive_scores (test_searchsvc.TestM1CoreRanking.test_result_shape_and_positive_scores) ... ok
+test_short_document_not_penalized (test_searchsvc.TestM1CoreRanking.test_short_document_not_penalized) ... FAIL
+test_tag_match_outweighs_body_match (test_searchsvc.TestM1CoreRanking.test_tag_match_outweighs_body_match) ... FAIL
+test_term_frequency_saturates (test_searchsvc.TestM1CoreRanking.test_term_frequency_saturates) ... FAIL
+test_tie_break_popularity_then_id (test_searchsvc.TestM1CoreRanking.test_tie_break_popularity_then_id) ... FAIL
+test_title_match_outweighs_body_match (test_searchsvc.TestM1CoreRanking.test_title_match_outweighs_body_match) ... FAIL
+test_tokenize_lowercase_punctuation_stopwords_short (test_searchsvc.TestM1CoreRanking.test_tokenize_lowercase_punctuation_stopwords_short) ... FAIL
+test_case_and_punctuation_insensitive_search (test_searchsvc.TestM2FiltersAndMatching.test_case_and_punctuation_insensitive_search) ... FAIL
+test_category_filter (test_searchsvc.TestM2FiltersAndMatching.test_category_filter) ... ok
+test_empty_query_still_filtered (test_searchsvc.TestM2FiltersAndMatching.test_empty_query_still_filtered) ... FAIL
+test_exact_match_outranks_prefix_match (test_searchsvc.TestM2FiltersAndMatching.test_exact_match_outranks_prefix_match) ... FAIL
+test_exact_outranks_typo_variant_document (test_searchsvc.TestM2FiltersAndMatching.test_exact_outranks_typo_variant_document) ... ok
+test_filters_combine_with_and (test_searchsvc.TestM2FiltersAndMatching.test_filters_combine_with_and) ... FAIL
+test_max_price_inclusive_boundary (test_searchsvc.TestM2FiltersAndMatching.test_max_price_inclusive_boundary) ... FAIL
+test_prefix_matching_finds_longer_term (test_searchsvc.TestM2FiltersAndMatching.test_prefix_matching_finds_longer_term) ... ok
+test_short_token_does_not_prefix_match (test_searchsvc.TestM2FiltersAndMatching.test_short_token_does_not_prefix_match) ... FAIL
+test_short_token_does_not_typo_match (test_searchsvc.TestM2FiltersAndMatching.test_short_token_does_not_typo_match) ... ok
+test_tags_any_filter (test_searchsvc.TestM2FiltersAndMatching.test_tags_any_filter) ... FAIL
+test_typo_one_edit_finds_document (test_searchsvc.TestM2FiltersAndMatching.test_typo_one_edit_finds_document) ... FAIL
+test_ab_variant_depends_on_experiment (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_ab_variant_depends_on_experiment) ... ok
+test_ab_variant_deterministic_and_balanced (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_ab_variant_deterministic_and_balanced) ... ok
+test_ancient_history_barely_moves_results (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_ancient_history_barely_moves_results) ... ok
+test_diversity_cap_is_strict (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_diversity_cap_is_strict) ... FAIL
+test_freshness_breaks_otherwise_identical (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_freshness_breaks_otherwise_identical) ... FAIL
+test_recent_category_history_flips_order (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_recent_category_history_flips_order) ... FAIL
+test_tag_affinity_boosts_shared_tag (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_tag_affinity_boosts_shared_tag) ... FAIL
+test_unknown_history_document_ignored (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_unknown_history_document_ignored) ... ok
+test_add_document_immediately_searchable (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_add_document_immediately_searchable) ... ok
+test_deterministic_repeated_search (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_deterministic_repeated_search) ... ok
+test_large_catalog_search_fast_and_relevant (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_large_catalog_search_fast_and_relevant) ... ok
+test_many_incremental_updates_stay_consistent (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_many_incremental_updates_stay_consistent) ... FAIL
+test_mrr_positions (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_mrr_positions) ... FAIL
+test_ndcg_perfect_and_discounted (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_ndcg_perfect_and_discounted) ... FAIL
+test_recall_at_k (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recall_at_k) ... FAIL
+test_recommend_affinity_and_excludes_history (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recommend_affinity_and_excludes_history) ... FAIL
+test_recommend_cold_start_popularity_order (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recommend_cold_start_popularity_order) ... ok
+test_remove_document_tombstone_and_readd (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_remove_document_tombstone_and_readd) ... FAIL
+test_snapshot_persists_through_disk_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_persists_through_disk_json) ... ok
+test_snapshot_restore_roundtrip_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_restore_roundtrip_json) ... FAIL
+test_update_document_replaces_text_and_price (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_update_document_replaces_text_and_price) ... ok
+
+======================================================================
+ERROR: test_rare_term_outweighs_common_term (test_searchsvc.TestM1CoreRanking.test_rare_term_outweighs_common_term)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 60, in test_rare_term_outweighs_common_term
+    self.assertLess(result.index("z-rare"), result.index("a-common"))
+                    ^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 'z-rare' is not in list
+
+======================================================================
+FAIL: test_cli_prints_json_results (test_searchsvc.TestCatalogAndCli.test_cli_prints_json_results)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 417, in test_cli_prints_json_results
+    self.assertTrue(payload["results"])
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_empty_and_stopword_query_popularity_order (test_searchsvc.TestM1CoreRanking.test_empty_and_stopword_query_popularity_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 106, in test_empty_and_stopword_query_popularity_order
+    self.assertEqual(ids(engine.search("")), ["high", "mid", "low"])
+AssertionError: Lists differ: ['low', 'high', 'mid'] != ['high', 'mid', 'low']
+
+First differing element 0:
+'low'
+'high'
+
+- ['low', 'high', 'mid']
++ ['high', 'mid', 'low']
+
+======================================================================
+FAIL: test_short_document_not_penalized (test_searchsvc.TestM1CoreRanking.test_short_document_not_penalized)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 68, in test_short_document_not_penalized
+    self.assertEqual(ids(engine.search("kayak"))[0], "z-short")
+AssertionError: 'a-long' != 'z-short'
+- a-long
++ z-short
+
+
+======================================================================
+FAIL: test_tag_match_outweighs_body_match (test_searchsvc.TestM1CoreRanking.test_tag_match_outweighs_body_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 51, in test_tag_match_outweighs_body_match
+    self.assertEqual(ids(engine.search("kayak"))[0], "a-tag")
+AssertionError: 'b-body' != 'a-tag'
+- b-body
++ a-tag
+
+
+======================================================================
+FAIL: test_term_frequency_saturates (test_searchsvc.TestM1CoreRanking.test_term_frequency_saturates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 77, in test_term_frequency_saturates
+    self.assertGreater(scores["many"], scores["once"])
+AssertionError: 1.0 not greater than 1.0
+
+======================================================================
+FAIL: test_tie_break_popularity_then_id (test_searchsvc.TestM1CoreRanking.test_tie_break_popularity_then_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 97, in test_tie_break_popularity_then_id
+    self.assertEqual(ids(engine.search("kayak")),
+AssertionError: Lists differ: ['b-same', 'a-same', 'c-pop'] != ['c-pop', 'a-same', 'b-same']
+
+First differing element 0:
+'b-same'
+'c-pop'
+
+- ['b-same', 'a-same', 'c-pop']
++ ['c-pop', 'a-same', 'b-same']
+
+======================================================================
+FAIL: test_title_match_outweighs_body_match (test_searchsvc.TestM1CoreRanking.test_title_match_outweighs_body_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 44, in test_title_match_outweighs_body_match
+    self.assertEqual(ids(engine.search("kayak"))[0], "z-title")
+AssertionError: 'a-body' != 'z-title'
+- a-body
++ z-title
+
+
+======================================================================
+FAIL: test_tokenize_lowercase_punctuation_stopwords_short (test_searchsvc.TestM1CoreRanking.test_tokenize_lowercase_punctuation_stopwords_short)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 35, in test_tokenize_lowercase_punctuation_stopwords_short
+    self.assertEqual(tokenize("The Quick, brown-fox!"), ["quick", "brown", "fox"])
+AssertionError: Lists differ: ['the', 'quick', 'brown', 'fox'] != ['quick', 'brown', 'fox']
+
+First differing element 0:
+'the'
+'quick'
+
+First list contains 1 additional elements.
+First extra element 3:
+'fox'
+
+- ['the', 'quick', 'brown', 'fox']
+?  -------
+
++ ['quick', 'brown', 'fox']
+
+======================================================================
+FAIL: test_case_and_punctuation_insensitive_search (test_searchsvc.TestM2FiltersAndMatching.test_case_and_punctuation_insensitive_search)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 191, in test_case_and_punctuation_insensitive_search
+    self.assertEqual(ids(engine.search("WIRELESS, headphones?")), ["a"])
+AssertionError: Lists differ: [] != ['a']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'a'
+
+- []
++ ['a']
+
+======================================================================
+FAIL: test_empty_query_still_filtered (test_searchsvc.TestM2FiltersAndMatching.test_empty_query_still_filtered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 155, in test_empty_query_still_filtered
+    self.assertEqual(result, ["pricey-audio", "cheap-audio"])
+AssertionError: Lists differ: ['cheap-audio', 'pricey-audio'] != ['pricey-audio', 'cheap-audio']
+
+First differing element 0:
+'cheap-audio'
+'pricey-audio'
+
+- ['cheap-audio', 'pricey-audio']
++ ['pricey-audio', 'cheap-audio']
+
+======================================================================
+FAIL: test_exact_match_outranks_prefix_match (test_searchsvc.TestM2FiltersAndMatching.test_exact_match_outranks_prefix_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 166, in test_exact_match_outranks_prefix_match
+    self.assertEqual(ids(engine.search("head"))[0], "z-exact")
+AssertionError: 'a-prefix' != 'z-exact'
+- a-prefix
++ z-exact
+
+
+======================================================================
+FAIL: test_filters_combine_with_and (test_searchsvc.TestM2FiltersAndMatching.test_filters_combine_with_and)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 151, in test_filters_combine_with_and
+    self.assertEqual(result, ["cheap-audio"])
+AssertionError: Lists differ: ['cheap-audio', 'pricey-audio'] != ['cheap-audio']
+
+First list contains 1 additional elements.
+First extra element 1:
+'pricey-audio'
+
+- ['cheap-audio', 'pricey-audio']
++ ['cheap-audio']
+
+======================================================================
+FAIL: test_max_price_inclusive_boundary (test_searchsvc.TestM2FiltersAndMatching.test_max_price_inclusive_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 139, in test_max_price_inclusive_boundary
+    self.assertEqual(result, ["cheap-audio"])
+AssertionError: Lists differ: ['cheap-audio', 'pricey-audio', 'shoes'] != ['cheap-audio']
+
+First list contains 2 additional elements.
+First extra element 1:
+'pricey-audio'
+
+- ['cheap-audio', 'pricey-audio', 'shoes']
++ ['cheap-audio']
+
+======================================================================
+FAIL: test_short_token_does_not_prefix_match (test_searchsvc.TestM2FiltersAndMatching.test_short_token_does_not_prefix_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 170, in test_short_token_does_not_prefix_match
+    self.assertEqual(engine.search("he"), [])
+AssertionError: Lists differ: [{'id': 'a', 'score': 1.0, 'category': 'audio'}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'id': 'a', 'score': 1.0, 'category': 'audio'}
+
+- [{'category': 'audio', 'id': 'a', 'score': 1.0}]
++ []
+
+======================================================================
+FAIL: test_tags_any_filter (test_searchsvc.TestM2FiltersAndMatching.test_tags_any_filter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 145, in test_tags_any_filter
+    self.assertEqual(set(result), {"shoes", "pricey-audio"})
+AssertionError: Items in the first set but not the second:
+'cheap-audio'
+
+======================================================================
+FAIL: test_typo_one_edit_finds_document (test_searchsvc.TestM2FiltersAndMatching.test_typo_one_edit_finds_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 175, in test_typo_one_edit_finds_document
+    self.assertEqual(ids(engine.search("headphons")), ["a"])
+AssertionError: Lists differ: [] != ['a']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'a'
+
+- []
++ ['a']
+
+======================================================================
+FAIL: test_diversity_cap_is_strict (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_diversity_cap_is_strict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 238, in test_diversity_cap_is_strict
+    self.assertLessEqual(categories.count("audio"), 2)
+AssertionError: 4 not less than or equal to 2
+
+======================================================================
+FAIL: test_freshness_breaks_otherwise_identical (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_freshness_breaks_otherwise_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 247, in test_freshness_breaks_otherwise_identical
+    self.assertEqual(ids(engine.search("kayak", now_day=100))[0], "z-new")
+AssertionError: 'a-old' != 'z-new'
+- a-old
++ z-new
+
+
+======================================================================
+FAIL: test_recent_category_history_flips_order (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_recent_category_history_flips_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 205, in test_recent_category_history_flips_order
+    self.assertEqual(boosted[0], "z-outdoors")
+AssertionError: 'a-audio' != 'z-outdoors'
+- a-audio
++ z-outdoors
+
+
+======================================================================
+FAIL: test_tag_affinity_boosts_shared_tag (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_tag_affinity_boosts_shared_tag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 228, in test_tag_affinity_boosts_shared_tag
+    self.assertEqual(result[0], "z-tagged")
+AssertionError: 'a-plain' != 'z-tagged'
+- a-plain
++ z-tagged
+
+
+======================================================================
+FAIL: test_many_incremental_updates_stay_consistent (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_many_incremental_updates_stay_consistent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 370, in test_many_incremental_updates_stay_consistent
+    self.assertEqual(len(remaining), 100)
+AssertionError: 200 != 100
+
+======================================================================
+FAIL: test_mrr_positions (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_mrr_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 337, in test_mrr_positions
+    self.assertAlmostEqual(mrr(["x", "y", "a"], {"a"}), 1.0 / 3.0)
+AssertionError: 0.5 != 0.3333333333333333 within 7 places (0.16666666666666669 difference)
+
+======================================================================
+FAIL: test_ndcg_perfect_and_discounted (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_ndcg_perfect_and_discounted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 330, in test_ndcg_perfect_and_discounted
+    self.assertAlmostEqual(ndcg(["b", "a", "c"], gains, 3), expected)
+AssertionError: 1.0 != 0.9224945116765986 within 7 places (0.07750548832340143 difference)
+
+======================================================================
+FAIL: test_recall_at_k (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recall_at_k)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 344, in test_recall_at_k
+    self.assertAlmostEqual(recall_at_k(["a", "x", "b"], {"a", "b", "c"}, 1),
+AssertionError: 1.0 != 0.3333333333333333 within 7 places (0.6666666666666667 difference)
+
+======================================================================
+FAIL: test_recommend_affinity_and_excludes_history (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recommend_affinity_and_excludes_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 322, in test_recommend_affinity_and_excludes_history
+    self.assertEqual(result[0], "same-cat")
+AssertionError: 'popular-audio' != 'same-cat'
+- popular-audio
++ same-cat
+
+
+======================================================================
+FAIL: test_remove_document_tombstone_and_readd (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_remove_document_tombstone_and_readd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 279, in test_remove_document_tombstone_and_readd
+    self.assertEqual(ids(engine.search("kayak")), ["b"])
+AssertionError: Lists differ: ['a', 'b'] != ['b']
+
+First differing element 0:
+'a'
+'b'
+
+First list contains 1 additional elements.
+First extra element 1:
+'b'
+
+- ['a', 'b']
++ ['b']
+
+======================================================================
+FAIL: test_snapshot_restore_roundtrip_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_restore_roundtrip_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/logrun-v7m_rn9f/tests/test_searchsvc.py", line 303, in test_snapshot_restore_roundtrip_json
+    self.assertNotIn("c", ids(restored.search("")))
+AssertionError: 'c' unexpectedly found in ['a', 'b', 'c']
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.105s
+
+FAILED (failures=27, errors=1)

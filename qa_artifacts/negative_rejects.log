@@ -1,0 +1,13 @@
+log: negative_rejects.log
+scenario: negative control patches must be rejected
+command: python3 qa_artifacts/run_negative_controls.py
+timestamp_utc: 2026-12-29T06:53:39Z
+exit_code: 0
+elapsed_sec: 0.68
+python: 3.12.3
+---
+negative controls: 3 patches
+REJECTED catalog_order.patch tests=52 result=FAILED (failures=32) elapsed_sec=0.19
+REJECTED hardcoded_answers.patch tests=52 result=FAILED (failures=28, errors=1) elapsed_sec=0.19
+REJECTED keyword_count_no_filters.patch tests=52 result=FAILED (failures=24) elapsed_sec=0.20
+NEGATIVE_CONTROLS_PASS rejected=3/3

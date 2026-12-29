@@ -1,0 +1,141 @@
+{
+  "elapsed_sec": 9.75,
+  "kill_rate": 1.0,
+  "mutants_killed": 33,
+  "mutants_total": 33,
+  "results": [
+    {
+      "mutant": "title_weight_flat",
+      "status": "killed"
+    },
+    {
+      "mutant": "tag_weight_flat",
+      "status": "killed"
+    },
+    {
+      "mutant": "body_weight_dominant",
+      "status": "killed"
+    },
+    {
+      "mutant": "tf_linear_no_saturation",
+      "status": "killed"
+    },
+    {
+      "mutant": "no_length_normalization",
+      "status": "killed"
+    },
+    {
+      "mutant": "idf_flat",
+      "status": "killed"
+    },
+    {
+      "mutant": "prefix_factor_full",
+      "status": "killed"
+    },
+    {
+      "mutant": "typo_factor_full",
+      "status": "killed"
+    },
+    {
+      "mutant": "prefix_min_len_two",
+      "status": "killed"
+    },
+    {
+      "mutant": "typo_min_len_four",
+      "status": "killed"
+    },
+    {
+      "mutant": "category_filter_ignored",
+      "status": "killed"
+    },
+    {
+      "mutant": "price_boundary_exclusive",
+      "status": "killed"
+    },
+    {
+      "mutant": "tags_filter_ignored",
+      "status": "killed"
+    },
+    {
+      "mutant": "diversity_cap_ignored",
+      "status": "killed"
+    },
+    {
+      "mutant": "personalization_sign_flip",
+      "status": "killed"
+    },
+    {
+      "mutant": "history_decay_removed",
+      "status": "killed"
+    },
+    {
+      "mutant": "half_life_inflated",
+      "status": "killed"
+    },
+    {
+      "mutant": "tag_affinity_zero",
+      "status": "killed"
+    },
+    {
+      "mutant": "freshness_sign_flip",
+      "status": "killed"
+    },
+    {
+      "mutant": "popularity_sign_flip",
+      "status": "killed"
+    },
+    {
+      "mutant": "tombstone_keeps_document",
+      "status": "killed"
+    },
+    {
+      "mutant": "update_is_noop",
+      "status": "killed"
+    },
+    {
+      "mutant": "limit_off_by_one",
+      "status": "killed"
+    },
+    {
+      "mutant": "empty_query_order_reversed",
+      "status": "killed"
+    },
+    {
+      "mutant": "ndcg_no_discount",
+      "status": "killed"
+    },
+    {
+      "mutant": "mrr_off_by_one",
+      "status": "killed"
+    },
+    {
+      "mutant": "recall_wrong_denominator",
+      "status": "killed"
+    },
+    {
+      "mutant": "ab_always_treatment",
+      "status": "killed"
+    },
+    {
+      "mutant": "snapshot_drops_documents",
+      "status": "killed"
+    },
+    {
+      "mutant": "recommend_includes_history",
+      "status": "killed"
+    },
+    {
+      "mutant": "stopwords_kept",
+      "status": "killed"
+    },
+    {
+      "mutant": "case_sensitive_tokenize",
+      "status": "killed"
+    },
+    {
+      "mutant": "recommend_popularity_flip",
+      "status": "killed"
+    }
+  ],
+  "suite": "python3 -m unittest discover -s tests"
+}

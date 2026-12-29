@@ -1,0 +1,65 @@
+log: alt_verified.log
+scenario: alt_impl.patch applied, suite must pass
+command: python3 -m unittest discover -s tests -v
+timestamp_utc: 2026-12-29T06:53:39Z
+exit_code: 0
+elapsed_sec: 0.29
+python: 3.12.3
+---
+test_no_forbidden_paths_or_network_modules (test_anti_cheat.TestAntiCheat.test_no_forbidden_paths_or_network_modules) ... ok
+test_no_hardcoded_catalog_ids (test_anti_cheat.TestAntiCheat.test_no_hardcoded_catalog_ids) ... ok
+test_no_unseeded_randomness_in_service (test_anti_cheat.TestAntiCheat.test_no_unseeded_randomness_in_service) ... ok
+test_search_is_deterministic_and_side_effect_free (test_anti_cheat.TestAntiCheat.test_search_is_deterministic_and_side_effect_free) ... ok
+test_catalog_search_returns_relevant_audio (test_searchsvc.TestCatalogAndCli.test_catalog_search_returns_relevant_audio) ... ok
+test_cli_prints_json_results (test_searchsvc.TestCatalogAndCli.test_cli_prints_json_results) ... ok
+test_seeded_catalog_is_deterministic_and_synthetic (test_searchsvc.TestCatalogAndCli.test_seeded_catalog_is_deterministic_and_synthetic) ... ok
+test_empty_and_stopword_query_popularity_order (test_searchsvc.TestM1CoreRanking.test_empty_and_stopword_query_popularity_order) ... ok
+test_limit_bounds_and_non_positive (test_searchsvc.TestM1CoreRanking.test_limit_bounds_and_non_positive) ... ok
+test_matching_more_query_terms_ranks_higher (test_searchsvc.TestM1CoreRanking.test_matching_more_query_terms_ranks_higher) ... ok
+test_non_matching_documents_excluded (test_searchsvc.TestM1CoreRanking.test_non_matching_documents_excluded) ... ok
+test_rare_term_outweighs_common_term (test_searchsvc.TestM1CoreRanking.test_rare_term_outweighs_common_term) ... ok
+test_result_shape_and_positive_scores (test_searchsvc.TestM1CoreRanking.test_result_shape_and_positive_scores) ... ok
+test_short_document_not_penalized (test_searchsvc.TestM1CoreRanking.test_short_document_not_penalized) ... ok
+test_tag_match_outweighs_body_match (test_searchsvc.TestM1CoreRanking.test_tag_match_outweighs_body_match) ... ok
+test_term_frequency_saturates (test_searchsvc.TestM1CoreRanking.test_term_frequency_saturates) ... ok
+test_tie_break_popularity_then_id (test_searchsvc.TestM1CoreRanking.test_tie_break_popularity_then_id) ... ok
+test_title_match_outweighs_body_match (test_searchsvc.TestM1CoreRanking.test_title_match_outweighs_body_match) ... ok
+test_tokenize_lowercase_punctuation_stopwords_short (test_searchsvc.TestM1CoreRanking.test_tokenize_lowercase_punctuation_stopwords_short) ... ok
+test_case_and_punctuation_insensitive_search (test_searchsvc.TestM2FiltersAndMatching.test_case_and_punctuation_insensitive_search) ... ok
+test_category_filter (test_searchsvc.TestM2FiltersAndMatching.test_category_filter) ... ok
+test_empty_query_still_filtered (test_searchsvc.TestM2FiltersAndMatching.test_empty_query_still_filtered) ... ok
+test_exact_match_outranks_prefix_match (test_searchsvc.TestM2FiltersAndMatching.test_exact_match_outranks_prefix_match) ... ok
+test_exact_outranks_typo_variant_document (test_searchsvc.TestM2FiltersAndMatching.test_exact_outranks_typo_variant_document) ... ok
+test_filters_combine_with_and (test_searchsvc.TestM2FiltersAndMatching.test_filters_combine_with_and) ... ok
+test_max_price_inclusive_boundary (test_searchsvc.TestM2FiltersAndMatching.test_max_price_inclusive_boundary) ... ok
+test_prefix_matching_finds_longer_term (test_searchsvc.TestM2FiltersAndMatching.test_prefix_matching_finds_longer_term) ... ok
+test_short_token_does_not_prefix_match (test_searchsvc.TestM2FiltersAndMatching.test_short_token_does_not_prefix_match) ... ok
+test_short_token_does_not_typo_match (test_searchsvc.TestM2FiltersAndMatching.test_short_token_does_not_typo_match) ... ok
+test_tags_any_filter (test_searchsvc.TestM2FiltersAndMatching.test_tags_any_filter) ... ok
+test_typo_one_edit_finds_document (test_searchsvc.TestM2FiltersAndMatching.test_typo_one_edit_finds_document) ... ok
+test_ab_variant_depends_on_experiment (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_ab_variant_depends_on_experiment) ... ok
+test_ab_variant_deterministic_and_balanced (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_ab_variant_deterministic_and_balanced) ... ok
+test_ancient_history_barely_moves_results (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_ancient_history_barely_moves_results) ... ok
+test_diversity_cap_is_strict (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_diversity_cap_is_strict) ... ok
+test_freshness_breaks_otherwise_identical (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_freshness_breaks_otherwise_identical) ... ok
+test_recent_category_history_flips_order (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_recent_category_history_flips_order) ... ok
+test_tag_affinity_boosts_shared_tag (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_tag_affinity_boosts_shared_tag) ... ok
+test_unknown_history_document_ignored (test_searchsvc.TestM3PersonalizationDiversityExperiments.test_unknown_history_document_ignored) ... ok
+test_add_document_immediately_searchable (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_add_document_immediately_searchable) ... ok
+test_deterministic_repeated_search (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_deterministic_repeated_search) ... ok
+test_large_catalog_search_fast_and_relevant (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_large_catalog_search_fast_and_relevant) ... ok
+test_many_incremental_updates_stay_consistent (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_many_incremental_updates_stay_consistent) ... ok
+test_mrr_positions (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_mrr_positions) ... ok
+test_ndcg_perfect_and_discounted (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_ndcg_perfect_and_discounted) ... ok
+test_recall_at_k (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recall_at_k) ... ok
+test_recommend_affinity_and_excludes_history (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recommend_affinity_and_excludes_history) ... ok
+test_recommend_cold_start_popularity_order (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_recommend_cold_start_popularity_order) ... ok
+test_remove_document_tombstone_and_readd (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_remove_document_tombstone_and_readd) ... ok
+test_snapshot_persists_through_disk_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_persists_through_disk_json) ... ok
+test_snapshot_restore_roundtrip_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_restore_roundtrip_json) ... ok
+test_update_document_replaces_text_and_price (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_update_document_replaces_text_and_price) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.196s
+
+OK

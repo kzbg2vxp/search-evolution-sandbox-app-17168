@@ -1,0 +1,13 @@
+{
+  "milestone_id": "M1",
+  "title": "Core inverted index and BM25 ranking",
+  "depends_on": [],
+  "status": "verified",
+  "workspace": "app/searchsvc.py",
+  "test_class": "tests.test_searchsvc.TestM1CoreRanking",
+  "acceptance": [
+    "Field weighted ranking with title above tags above body",
+    "Rare term idf advantage and length normalization",
+    "Deterministic tie breaks and empty query popularity order"
+  ]
+}

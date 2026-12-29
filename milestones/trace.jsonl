@@ -1,0 +1,4 @@
+{"input_tokens": 1246, "milestone_id": "M1", "output_tokens": 27, "timestamp": "2026-12-29T06:53:49Z", "token_source": "estimate_chars_div_4", "wait_ms": 91}
+{"input_tokens": 1246, "milestone_id": "M2", "output_tokens": 27, "timestamp": "2026-12-29T06:53:49Z", "token_source": "estimate_chars_div_4", "wait_ms": 91}
+{"input_tokens": 1246, "milestone_id": "M3", "output_tokens": 26, "timestamp": "2026-12-29T06:53:49Z", "token_source": "estimate_chars_div_4", "wait_ms": 94}
+{"input_tokens": 1246, "milestone_id": "M4", "output_tokens": 28, "timestamp": "2026-12-29T06:53:50Z", "token_source": "estimate_chars_div_4", "wait_ms": 204}

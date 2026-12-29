@@ -1,0 +1,15 @@
+{
+  "milestone_id": "M2",
+  "title": "Faceted filters, prefix matching, and typo tolerance",
+  "depends_on": [
+    "M1"
+  ],
+  "status": "verified",
+  "workspace": "app/searchsvc.py",
+  "test_class": "tests.test_searchsvc.TestM2FiltersAndMatching",
+  "acceptance": [
+    "Category, price, and tag filters combine with AND before ranking",
+    "Prefix matches at reduced weight from three characters",
+    "One edit typo matches at further reduced weight from five characters"
+  ]
+}
