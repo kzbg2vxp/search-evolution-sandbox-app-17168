@@ -1,0 +1,845 @@
+{
+  "documents": [
+    {
+      "body": "bass battery microphone bluetooth bluetooth microphone bass battery microphone bluetooth bluetooth microphone sound bass designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-001",
+      "popularity": 552,
+      "price_cents": 15499,
+      "tags": [
+        "bass",
+        "battery",
+        "microphone"
+      ],
+      "title": "Marble portable speaker lite",
+      "updated_day": 72
+    },
+    {
+      "body": "portable grip grip portable grip strength portable grip strength recovery portable tracking strength portable designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-002",
+      "popularity": 873,
+      "price_cents": 26499,
+      "tags": [
+        "grip",
+        "portable",
+        "tracking"
+      ],
+      "title": "Alder adjustable dumbbell sport",
+      "updated_day": 102
+    },
+    {
+      "body": "steel compact compact steel easy clean cooking easy clean steel steel heat cooking cooking steel heat designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-003",
+      "popularity": 676,
+      "price_cents": 8099,
+      "tags": [
+        "compact",
+        "easy clean",
+        "heat"
+      ],
+      "title": "Summit electric kettle classic",
+      "updated_day": 43
+    },
+    {
+      "body": "quiet adjustable quiet aluminium cable aluminium quiet aluminium cable comfort adjustable cable comfort cable designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-004",
+      "popularity": 803,
+      "price_cents": 27699,
+      "tags": [
+        "adjustable",
+        "comfort",
+        "quiet"
+      ],
+      "title": "Cobalt standing desk frame everyday",
+      "updated_day": 102
+    },
+    {
+      "body": "lightweight lightweight grip lightweight waterproof waterproof waterproof warmth grip waterproof lightweight durable waterproof durable designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-005",
+      "popularity": 897,
+      "price_cents": 17299,
+      "tags": [
+        "durable",
+        "warmth",
+        "waterproof"
+      ],
+      "title": "Kite trail running shoes studio",
+      "updated_day": 75
+    },
+    {
+      "body": "sound bass bass bass battery battery microphone sound bass microphone bluetooth microphone bluetooth microphone designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-006",
+      "popularity": 721,
+      "price_cents": 46799,
+      "tags": [
+        "battery",
+        "bluetooth",
+        "microphone"
+      ],
+      "title": "Harbor studio earbuds max",
+      "updated_day": 65
+    },
+    {
+      "body": "tracking grip grip grip strength recovery strength recovery recovery grip portable tracking grip strength designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-007",
+      "popularity": 724,
+      "price_cents": 11899,
+      "tags": [
+        "grip",
+        "strength",
+        "tracking"
+      ],
+      "title": "Northwind yoga mat pro studio",
+      "updated_day": 36
+    },
+    {
+      "body": "heat easy clean easy clean compact cooking heat cooking heat cooking cooking cooking easy clean compact easy clean designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-008",
+      "popularity": 578,
+      "price_cents": 44199,
+      "tags": [
+        "cooking",
+        "easy clean",
+        "steel"
+      ],
+      "title": "Northwind electric kettle everyday",
+      "updated_day": 116
+    },
+    {
+      "body": "quiet aluminium cable comfort aluminium cable cable comfort adjustable aluminium adjustable quiet adjustable adjustable designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-009",
+      "popularity": 469,
+      "price_cents": 23699,
+      "tags": [
+        "aluminium",
+        "cable",
+        "comfort"
+      ],
+      "title": "Northwind monitor light bar everyday",
+      "updated_day": 73
+    },
+    {
+      "body": "waterproof waterproof waterproof durable grip durable grip durable lightweight lightweight warmth durable durable grip designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-010",
+      "popularity": 153,
+      "price_cents": 3199,
+      "tags": [
+        "grip",
+        "lightweight",
+        "warmth"
+      ],
+      "title": "Marble trail running shoes pro",
+      "updated_day": 86
+    },
+    {
+      "body": "sound bass bluetooth bluetooth battery battery microphone bass bass bluetooth sound bluetooth bass microphone designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-011",
+      "popularity": 487,
+      "price_cents": 46599,
+      "tags": [
+        "battery",
+        "bluetooth",
+        "microphone"
+      ],
+      "title": "Summit portable speaker sport",
+      "updated_day": 90
+    },
+    {
+      "body": "grip grip strength tracking grip recovery tracking grip tracking recovery grip portable grip strength designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-012",
+      "popularity": 946,
+      "price_cents": 16099,
+      "tags": [
+        "grip",
+        "portable",
+        "strength"
+      ],
+      "title": "Ember yoga mat pro sport",
+      "updated_day": 104
+    },
+    {
+      "body": "cooking easy clean cooking heat cooking heat cooking steel steel easy clean compact cooking compact easy clean designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-013",
+      "popularity": 975,
+      "price_cents": 34999,
+      "tags": [
+        "compact",
+        "cooking",
+        "steel"
+      ],
+      "title": "Juniper electric kettle everyday",
+      "updated_day": 63
+    },
+    {
+      "body": "comfort quiet adjustable comfort cable adjustable adjustable comfort comfort comfort adjustable quiet adjustable cable designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-014",
+      "popularity": 355,
+      "price_cents": 17999,
+      "tags": [
+        "adjustable",
+        "aluminium",
+        "cable"
+      ],
+      "title": "Marble mechanical keyboard urban",
+      "updated_day": 81
+    },
+    {
+      "body": "durable lightweight lightweight waterproof waterproof warmth durable warmth waterproof lightweight lightweight lightweight lightweight durable designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-015",
+      "popularity": 305,
+      "price_cents": 33399,
+      "tags": [
+        "durable",
+        "warmth",
+        "waterproof"
+      ],
+      "title": "Harbor insulated rain jacket pro",
+      "updated_day": 51
+    },
+    {
+      "body": "microphone sound bluetooth battery bluetooth microphone battery bass bluetooth bass bass bluetooth bass bluetooth designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-016",
+      "popularity": 185,
+      "price_cents": 23899,
+      "tags": [
+        "bass",
+        "bluetooth",
+        "sound"
+      ],
+      "title": "Juniper portable speaker everyday",
+      "updated_day": 24
+    },
+    {
+      "body": "tracking strength recovery recovery strength recovery strength grip recovery recovery portable grip portable tracking designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-017",
+      "popularity": 761,
+      "price_cents": 46899,
+      "tags": [
+        "portable",
+        "recovery",
+        "strength"
+      ],
+      "title": "Juniper heart rate watch sport",
+      "updated_day": 26
+    },
+    {
+      "body": "compact cooking easy clean heat heat heat cooking cooking steel steel heat cooking heat steel designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-018",
+      "popularity": 171,
+      "price_cents": 14799,
+      "tags": [
+        "compact",
+        "cooking",
+        "heat"
+      ],
+      "title": "Harbor electric kettle studio",
+      "updated_day": 29
+    },
+    {
+      "body": "quiet quiet cable cable comfort comfort comfort comfort adjustable adjustable comfort aluminium quiet aluminium designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-019",
+      "popularity": 234,
+      "price_cents": 39999,
+      "tags": [
+        "adjustable",
+        "aluminium",
+        "cable"
+      ],
+      "title": "Kite standing desk frame pro",
+      "updated_day": 64
+    },
+    {
+      "body": "lightweight grip waterproof waterproof grip durable durable durable waterproof waterproof lightweight waterproof lightweight waterproof designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-020",
+      "popularity": 738,
+      "price_cents": 3499,
+      "tags": [
+        "durable",
+        "grip",
+        "waterproof"
+      ],
+      "title": "Kite trail running shoes studio",
+      "updated_day": 6
+    },
+    {
+      "body": "bluetooth bass sound bass bluetooth bass bluetooth sound bluetooth bass microphone battery sound battery designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-021",
+      "popularity": 336,
+      "price_cents": 9599,
+      "tags": [
+        "bass",
+        "battery",
+        "microphone"
+      ],
+      "title": "Marble wireless headphones urban",
+      "updated_day": 24
+    },
+    {
+      "body": "grip recovery tracking portable tracking portable strength tracking strength strength tracking strength recovery strength designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-022",
+      "popularity": 850,
+      "price_cents": 17799,
+      "tags": [
+        "portable",
+        "recovery",
+        "tracking"
+      ],
+      "title": "Willow heart rate watch everyday",
+      "updated_day": 87
+    },
+    {
+      "body": "cooking easy clean easy clean steel cooking steel heat steel steel cooking cooking cooking compact heat designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-023",
+      "popularity": 952,
+      "price_cents": 38899,
+      "tags": [
+        "compact",
+        "cooking",
+        "easy clean"
+      ],
+      "title": "Kite ceramic knife set urban",
+      "updated_day": 100
+    },
+    {
+      "body": "adjustable quiet aluminium aluminium aluminium cable quiet comfort comfort comfort comfort comfort quiet aluminium designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-024",
+      "popularity": 293,
+      "price_cents": 14799,
+      "tags": [
+        "adjustable",
+        "aluminium",
+        "comfort"
+      ],
+      "title": "Juniper laptop stand urban",
+      "updated_day": 87
+    },
+    {
+      "body": "grip waterproof durable warmth durable durable warmth lightweight waterproof durable waterproof grip durable warmth designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-025",
+      "popularity": 713,
+      "price_cents": 43799,
+      "tags": [
+        "durable",
+        "grip",
+        "lightweight"
+      ],
+      "title": "Ember trail running shoes pro",
+      "updated_day": 5
+    },
+    {
+      "body": "bluetooth microphone bass microphone microphone sound sound battery battery microphone bass battery battery bluetooth designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-026",
+      "popularity": 557,
+      "price_cents": 13799,
+      "tags": [
+        "battery",
+        "microphone",
+        "sound"
+      ],
+      "title": "Willow noise cancelling headset pro",
+      "updated_day": 38
+    },
+    {
+      "body": "strength recovery tracking tracking tracking grip tracking tracking strength portable grip strength tracking portable designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-027",
+      "popularity": 515,
+      "price_cents": 29099,
+      "tags": [
+        "grip",
+        "portable",
+        "strength"
+      ],
+      "title": "Willow adjustable dumbbell classic",
+      "updated_day": 102
+    },
+    {
+      "body": "steel steel compact cooking cooking compact heat cooking compact compact heat compact easy clean cooking designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-028",
+      "popularity": 901,
+      "price_cents": 27099,
+      "tags": [
+        "compact",
+        "cooking",
+        "steel"
+      ],
+      "title": "Alder electric kettle studio",
+      "updated_day": 93
+    },
+    {
+      "body": "cable quiet aluminium aluminium quiet adjustable aluminium adjustable comfort quiet cable aluminium adjustable quiet designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-029",
+      "popularity": 796,
+      "price_cents": 48399,
+      "tags": [
+        "adjustable",
+        "aluminium",
+        "cable"
+      ],
+      "title": "Cobalt monitor light bar urban",
+      "updated_day": 69
+    },
+    {
+      "body": "durable waterproof lightweight durable warmth durable lightweight warmth grip waterproof warmth durable grip waterproof designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-030",
+      "popularity": 253,
+      "price_cents": 13299,
+      "tags": [
+        "durable",
+        "lightweight",
+        "waterproof"
+      ],
+      "title": "Kite compact camping tent lite",
+      "updated_day": 28
+    },
+    {
+      "body": "bass battery battery bluetooth bass bluetooth microphone bass sound battery battery bluetooth bass battery designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-031",
+      "popularity": 86,
+      "price_cents": 42599,
+      "tags": [
+        "bass",
+        "battery",
+        "sound"
+      ],
+      "title": "Ember portable speaker max",
+      "updated_day": 66
+    },
+    {
+      "body": "portable grip strength tracking portable recovery recovery grip grip grip recovery grip strength grip designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-032",
+      "popularity": 370,
+      "price_cents": 11099,
+      "tags": [
+        "portable",
+        "recovery",
+        "strength"
+      ],
+      "title": "Juniper resistance band set studio",
+      "updated_day": 5
+    },
+    {
+      "body": "compact compact compact steel cooking easy clean easy clean heat heat heat easy clean easy clean cooking compact designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-033",
+      "popularity": 544,
+      "price_cents": 12099,
+      "tags": [
+        "cooking",
+        "easy clean",
+        "heat"
+      ],
+      "title": "Marble cast iron skillet max",
+      "updated_day": 49
+    },
+    {
+      "body": "aluminium comfort comfort aluminium comfort comfort adjustable cable aluminium aluminium aluminium adjustable comfort aluminium designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-034",
+      "popularity": 186,
+      "price_cents": 48199,
+      "tags": [
+        "cable",
+        "comfort",
+        "quiet"
+      ],
+      "title": "Juniper ergonomic desk chair pro",
+      "updated_day": 19
+    },
+    {
+      "body": "grip grip warmth lightweight grip warmth lightweight grip lightweight durable waterproof lightweight warmth grip designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-035",
+      "popularity": 751,
+      "price_cents": 29399,
+      "tags": [
+        "durable",
+        "grip",
+        "warmth"
+      ],
+      "title": "Ember insulated rain jacket classic",
+      "updated_day": 80
+    },
+    {
+      "body": "bluetooth sound bluetooth sound microphone sound microphone bass bluetooth battery microphone bluetooth battery bluetooth designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-036",
+      "popularity": 906,
+      "price_cents": 17599,
+      "tags": [
+        "bass",
+        "bluetooth",
+        "sound"
+      ],
+      "title": "Kite portable speaker classic",
+      "updated_day": 90
+    },
+    {
+      "body": "tracking strength tracking recovery recovery tracking tracking portable recovery recovery tracking portable strength tracking designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-037",
+      "popularity": 401,
+      "price_cents": 41699,
+      "tags": [
+        "grip",
+        "portable",
+        "tracking"
+      ],
+      "title": "Harbor foam roller max",
+      "updated_day": 56
+    },
+    {
+      "body": "cooking heat compact heat compact compact compact compact cooking compact steel compact cooking steel designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-038",
+      "popularity": 579,
+      "price_cents": 17299,
+      "tags": [
+        "compact",
+        "cooking",
+        "steel"
+      ],
+      "title": "Juniper bamboo cutting board max",
+      "updated_day": 97
+    },
+    {
+      "body": "quiet comfort comfort comfort adjustable adjustable quiet adjustable cable cable cable aluminium comfort aluminium designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-039",
+      "popularity": 345,
+      "price_cents": 24699,
+      "tags": [
+        "adjustable",
+        "aluminium",
+        "quiet"
+      ],
+      "title": "Cobalt ergonomic desk chair classic",
+      "updated_day": 2
+    },
+    {
+      "body": "lightweight lightweight waterproof grip waterproof waterproof waterproof lightweight warmth durable lightweight durable durable grip designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-040",
+      "popularity": 240,
+      "price_cents": 13899,
+      "tags": [
+        "grip",
+        "warmth",
+        "waterproof"
+      ],
+      "title": "Summit insulated rain jacket pro",
+      "updated_day": 24
+    },
+    {
+      "body": "bluetooth bluetooth microphone sound bluetooth battery bass bluetooth sound bluetooth bass sound battery sound designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-041",
+      "popularity": 861,
+      "price_cents": 4399,
+      "tags": [
+        "bass",
+        "battery",
+        "sound"
+      ],
+      "title": "Summit noise cancelling headset max",
+      "updated_day": 30
+    },
+    {
+      "body": "tracking portable tracking recovery recovery strength recovery grip recovery grip grip grip grip portable designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-042",
+      "popularity": 150,
+      "price_cents": 19699,
+      "tags": [
+        "recovery",
+        "strength",
+        "tracking"
+      ],
+      "title": "Harbor foam roller sport",
+      "updated_day": 49
+    },
+    {
+      "body": "heat compact heat cooking compact heat cooking compact compact heat steel steel heat compact designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-043",
+      "popularity": 364,
+      "price_cents": 47699,
+      "tags": [
+        "compact",
+        "cooking",
+        "easy clean"
+      ],
+      "title": "Marble ceramic knife set lite",
+      "updated_day": 101
+    },
+    {
+      "body": "adjustable comfort adjustable quiet cable comfort quiet adjustable quiet adjustable quiet aluminium cable cable designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-044",
+      "popularity": 586,
+      "price_cents": 28199,
+      "tags": [
+        "adjustable",
+        "aluminium",
+        "cable"
+      ],
+      "title": "Kite standing desk frame max",
+      "updated_day": 106
+    },
+    {
+      "body": "durable lightweight lightweight warmth grip durable grip waterproof grip durable waterproof durable lightweight waterproof designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-045",
+      "popularity": 75,
+      "price_cents": 24299,
+      "tags": [
+        "grip",
+        "lightweight",
+        "waterproof"
+      ],
+      "title": "Cobalt carbon trekking poles everyday",
+      "updated_day": 112
+    },
+    {
+      "body": "bluetooth battery bluetooth sound sound microphone battery sound bass sound bass bluetooth bluetooth bass designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-046",
+      "popularity": 26,
+      "price_cents": 34299,
+      "tags": [
+        "bass",
+        "battery",
+        "bluetooth"
+      ],
+      "title": "Marble noise cancelling headset lite",
+      "updated_day": 78
+    },
+    {
+      "body": "portable recovery recovery recovery grip portable tracking tracking grip grip tracking strength grip portable designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-047",
+      "popularity": 831,
+      "price_cents": 46199,
+      "tags": [
+        "grip",
+        "recovery",
+        "tracking"
+      ],
+      "title": "Ember heart rate watch urban",
+      "updated_day": 31
+    },
+    {
+      "body": "steel compact heat steel steel easy clean cooking compact easy clean cooking steel steel heat compact designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-048",
+      "popularity": 597,
+      "price_cents": 20499,
+      "tags": [
+        "compact",
+        "cooking",
+        "heat"
+      ],
+      "title": "Alder bamboo cutting board max",
+      "updated_day": 8
+    },
+    {
+      "body": "aluminium comfort cable aluminium cable quiet cable quiet cable quiet cable quiet aluminium aluminium designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-049",
+      "popularity": 170,
+      "price_cents": 16699,
+      "tags": [
+        "adjustable",
+        "cable",
+        "comfort"
+      ],
+      "title": "Willow standing desk frame max",
+      "updated_day": 6
+    },
+    {
+      "body": "waterproof warmth grip warmth waterproof waterproof lightweight lightweight grip durable lightweight warmth lightweight lightweight designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-050",
+      "popularity": 300,
+      "price_cents": 23199,
+      "tags": [
+        "grip",
+        "warmth",
+        "waterproof"
+      ],
+      "title": "Summit insulated rain jacket max",
+      "updated_day": 100
+    },
+    {
+      "body": "battery sound battery microphone bass bass battery sound bluetooth bass battery battery microphone bluetooth designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-051",
+      "popularity": 718,
+      "price_cents": 5199,
+      "tags": [
+        "battery",
+        "bluetooth",
+        "microphone"
+      ],
+      "title": "Cobalt wireless headphones everyday",
+      "updated_day": 82
+    },
+    {
+      "body": "tracking portable grip strength recovery strength tracking tracking recovery portable tracking strength grip recovery designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-052",
+      "popularity": 574,
+      "price_cents": 44999,
+      "tags": [
+        "grip",
+        "portable",
+        "strength"
+      ],
+      "title": "Kite resistance band set everyday",
+      "updated_day": 80
+    },
+    {
+      "body": "steel easy clean steel easy clean steel cooking compact heat easy clean heat compact cooking compact heat designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-053",
+      "popularity": 831,
+      "price_cents": 22999,
+      "tags": [
+        "cooking",
+        "heat",
+        "steel"
+      ],
+      "title": "Willow ceramic knife set lite",
+      "updated_day": 20
+    },
+    {
+      "body": "aluminium adjustable comfort aluminium aluminium adjustable adjustable cable quiet adjustable adjustable comfort adjustable adjustable designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-054",
+      "popularity": 413,
+      "price_cents": 27999,
+      "tags": [
+        "adjustable",
+        "comfort",
+        "quiet"
+      ],
+      "title": "Ember standing desk frame max",
+      "updated_day": 72
+    },
+    {
+      "body": "waterproof lightweight lightweight grip warmth grip warmth grip lightweight waterproof lightweight grip durable durable designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-055",
+      "popularity": 399,
+      "price_cents": 42399,
+      "tags": [
+        "durable",
+        "warmth",
+        "waterproof"
+      ],
+      "title": "Cobalt trail running shoes pro",
+      "updated_day": 32
+    },
+    {
+      "body": "battery bluetooth sound sound microphone microphone sound sound bluetooth microphone bluetooth sound bluetooth microphone designed for daily use and easy care",
+      "category": "audio",
+      "id": "doc-056",
+      "popularity": 674,
+      "price_cents": 25599,
+      "tags": [
+        "battery",
+        "microphone",
+        "sound"
+      ],
+      "title": "Ember vinyl turntable studio",
+      "updated_day": 44
+    },
+    {
+      "body": "tracking recovery tracking grip strength tracking tracking grip tracking portable portable grip tracking portable designed for daily use and easy care",
+      "category": "fitness",
+      "id": "doc-057",
+      "popularity": 456,
+      "price_cents": 23099,
+      "tags": [
+        "portable",
+        "strength",
+        "tracking"
+      ],
+      "title": "Kite adjustable dumbbell lite",
+      "updated_day": 117
+    },
+    {
+      "body": "easy clean steel easy clean easy clean cooking steel heat easy clean cooking steel cooking steel compact heat designed for daily use and easy care",
+      "category": "kitchen",
+      "id": "doc-058",
+      "popularity": 429,
+      "price_cents": 10999,
+      "tags": [
+        "easy clean",
+        "heat",
+        "steel"
+      ],
+      "title": "Ember bamboo cutting board studio",
+      "updated_day": 2
+    },
+    {
+      "body": "cable cable quiet quiet comfort aluminium aluminium quiet cable comfort aluminium adjustable comfort comfort designed for daily use and easy care",
+      "category": "office",
+      "id": "doc-059",
+      "popularity": 621,
+      "price_cents": 42499,
+      "tags": [
+        "adjustable",
+        "cable",
+        "quiet"
+      ],
+      "title": "Northwind ergonomic desk chair urban",
+      "updated_day": 110
+    },
+    {
+      "body": "warmth warmth warmth grip durable grip warmth lightweight lightweight durable warmth lightweight waterproof durable designed for daily use and easy care",
+      "category": "outdoors",
+      "id": "doc-060",
+      "popularity": 947,
+      "price_cents": 8099,
+      "tags": [
+        "durable",
+        "lightweight",
+        "waterproof"
+      ],
+      "title": "Juniper compact camping tent sport",
+      "updated_day": 59
+    }
+  ],
+  "seed": 20261229
+}
