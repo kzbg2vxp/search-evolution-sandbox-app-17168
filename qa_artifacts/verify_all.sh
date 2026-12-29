@@ -2,7 +2,11 @@
 # Full local verification for the search evolution sandbox.
 # Runs every check in temporary copies so the tracked tree is never mutated.
 # Docker is used for the container build when present on the host and is
-# reported honestly as skipped when it is not.
+# reported honestly as skipped when it is not. Patch application and
+# checksum verification are pure standard library Python (see
+# solution/apply_patch.py and qa_artifacts/verify_checksums.py), so the
+# whole script runs in a bare python:3.12-slim container with no version
+# control tool, no patch tool, and no network.
 set -eu
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -25,11 +29,11 @@ echo "baseline_nop rejected as expected"
 
 echo "== reference implementation must pass =="
 copy_tree "$TMP/oracle"
-(cd "$TMP/oracle" && git apply solution/reference.patch && python3 -m unittest discover -s tests 2>&1 | tail -3)
+(cd "$TMP/oracle" && python3 solution/apply_patch.py solution/reference.patch && python3 -m unittest discover -s tests 2>&1 | tail -3)
 
 echo "== alternative implementation must pass =="
 copy_tree "$TMP/alt"
-(cd "$TMP/alt" && git apply solution/alt_impl.patch && python3 -m unittest discover -s tests 2>&1 | tail -3)
+(cd "$TMP/alt" && python3 solution/apply_patch.py solution/alt_impl.patch && python3 -m unittest discover -s tests 2>&1 | tail -3)
 
 echo "== negative controls must be rejected =="
 copy_tree "$TMP/negative"
@@ -59,8 +63,7 @@ echo "== spdx and copyleft scan =="
 python3 qa_artifacts/spdx_scan.py
 
 echo "== checksums =="
-sha256sum -c qa_artifacts/checksums.sha256 >/dev/null
-echo "checksums verified"
+python3 qa_artifacts/verify_checksums.py
 
 echo "== container build =="
 if command -v docker >/dev/null 2>&1; then

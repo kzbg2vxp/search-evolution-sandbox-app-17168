@@ -31,7 +31,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="benchmark-") as tmp:
         shutil.copytree(os.path.join(ROOT, "app"), os.path.join(tmp, "app"))
         applied = subprocess.run(
-            ["git", "apply", os.path.join(ROOT, "solution", "reference.patch")],
+            [sys.executable, os.path.join(ROOT, "solution", "apply_patch.py"),
+             os.path.join(ROOT, "solution", "reference.patch")],
             cwd=tmp, capture_output=True, text=True)
         if applied.returncode != 0:
             print("BENCHMARK_FAIL patch: " + applied.stderr.strip())

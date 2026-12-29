@@ -41,7 +41,8 @@ def evaluate(label, patch_name):
         shutil.copytree(os.path.join(ROOT, "app"), os.path.join(tmp, "app"))
         if patch_name:
             applied = subprocess.run(
-                ["git", "apply", os.path.join(ROOT, "solution", patch_name)],
+                [sys.executable, os.path.join(ROOT, "solution", "apply_patch.py"),
+                 os.path.join(ROOT, "solution", patch_name)],
                 cwd=tmp, capture_output=True, text=True)
             if applied.returncode != 0:
                 raise RuntimeError(applied.stderr)

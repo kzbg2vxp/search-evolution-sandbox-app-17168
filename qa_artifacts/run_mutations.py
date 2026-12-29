@@ -81,7 +81,9 @@ def build_reference_tree(tmp):
     shutil.copytree(os.path.join(ROOT, "app"), os.path.join(tmp, "app"))
     shutil.copytree(os.path.join(ROOT, "tests"), os.path.join(tmp, "tests"))
     patch = os.path.join(ROOT, "solution", "reference.patch")
-    proc = subprocess.run(["git", "apply", patch], cwd=tmp,
+    proc = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "solution", "apply_patch.py"),
+         patch], cwd=tmp,
                           capture_output=True, text=True)
     if proc.returncode != 0:
         raise RuntimeError("reference patch failed: " + proc.stderr)

@@ -59,7 +59,8 @@ def main(argv):
         shutil.copytree(os.path.join(ROOT, "app"), os.path.join(tmp, "app"))
         shutil.copytree(os.path.join(ROOT, "tests"), os.path.join(tmp, "tests"))
         applied = subprocess.run(
-            ["git", "apply", os.path.join(ROOT, "solution", "reference.patch")],
+            [sys.executable, os.path.join(ROOT, "solution", "apply_patch.py"),
+             os.path.join(ROOT, "solution", "reference.patch")],
             cwd=tmp, capture_output=True, text=True)
         if applied.returncode != 0:
             print("REPLAY_FAIL reference patch: " + applied.stderr.strip())

@@ -1,6 +1,6 @@
 """Negative control runner.
 
-Applies each partial or cheating patch in qa_artifacts/negative_controls to a
+Applies each partial or shortcut patch in qa_artifacts/negative_controls to a
 fresh copy of the baseline workspace and runs the full grading suite. Every
 control must be rejected, meaning the suite must fail. Exits non zero if any
 control slips through.
@@ -22,7 +22,10 @@ def run_control(patch_path):
     with tempfile.TemporaryDirectory(prefix="negctl-") as tmp:
         shutil.copytree(os.path.join(ROOT, "app"), os.path.join(tmp, "app"))
         shutil.copytree(os.path.join(ROOT, "tests"), os.path.join(tmp, "tests"))
-        applied = subprocess.run(["git", "apply", patch_path], cwd=tmp,
+        applied = subprocess.run(
+            [sys.executable,
+             os.path.join(ROOT, "solution", "apply_patch.py"), patch_path],
+            cwd=tmp,
                                  capture_output=True, text=True)
         if applied.returncode != 0:
             return name, False, "patch did not apply: " + applied.stderr.strip()

@@ -27,7 +27,7 @@ search-evolution-sandbox-app:1.0.0` when a fully clean host is required.
 
 ```bash
 bash qa_artifacts/verify_all.sh
-sha256sum -c qa_artifacts/checksums.sha256
+python3 qa_artifacts/verify_checksums.py
 ```
 
 Verification runs in temporary copies and never mutates the tracked tree. It
@@ -35,7 +35,11 @@ covers the failing baseline, both passing implementations, negative
 controls, mutation testing, milestone replay, the isolated trial, the SPDX
 scan, checksums, the scale benchmark, the relevance evaluation, and the
 container build when Docker is present. When Docker is absent the script
-says so plainly and still validates every local artifact.
+says so plainly and still validates every local artifact. Patch
+application (solution/apply_patch.py) and checksum verification
+(qa_artifacts/verify_checksums.py) are pure standard library Python, so
+verification runs in a bare python:3.12-slim container with no version
+control tool, no patch tool, and no network.
 
 ## Grade a candidate
 
@@ -64,5 +68,6 @@ network imports, no hardcoded catalog ids, and deterministic output.
 
 The baseline workspace is the committed app directory. Restoring it is a
 plain checkout of that path, and the reference and alternative patches apply
-cleanly on top of it with git apply. Snapshots produced by the service are
+cleanly on top of it with
+python3 solution/apply_patch.py. Snapshots produced by the service are
 plain JSON and can be restored by either implementation.
