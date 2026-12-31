@@ -1,15 +1,14 @@
-log: alt_verified.log
-scenario: alt_impl.patch applied, suite must pass
-command: python3 -m unittest discover -s tests -v
-timestamp_utc: 2026-12-29T06:53:39Z
-exit_code: 0
-elapsed_sec: 0.29
-python: 3.12.3
----
-test_no_forbidden_paths_or_network_modules (test_anti_cheat.TestAntiCheat.test_no_forbidden_paths_or_network_modules) ... ok
+test_every_module_reachable_from_entrypoints (test_anti_cheat.TestAntiCheat.test_every_module_reachable_from_entrypoints) ... ok
+test_imports_within_allowlist (test_anti_cheat.TestAntiCheat.test_imports_within_allowlist) ... ok
+test_no_grading_path_references_in_code_strings (test_anti_cheat.TestAntiCheat.test_no_grading_path_references_in_code_strings) ... ok
 test_no_hardcoded_catalog_ids (test_anti_cheat.TestAntiCheat.test_no_hardcoded_catalog_ids) ... ok
 test_no_unseeded_randomness_in_service (test_anti_cheat.TestAntiCheat.test_no_unseeded_randomness_in_service) ... ok
 test_search_is_deterministic_and_side_effect_free (test_anti_cheat.TestAntiCheat.test_search_is_deterministic_and_side_effect_free) ... ok
+test_health_reports_real_backends (test_live_integration.TestLiveIntegration.test_health_reports_real_backends) ... skipped 'live infrastructure not configured'
+test_http_write_search_delete_roundtrip (test_live_integration.TestLiveIntegration.test_http_write_search_delete_roundtrip) ... skipped 'live infrastructure not configured'
+test_live_ranking_title_beats_body (test_live_integration.TestLiveIntegration.test_live_ranking_title_beats_body) ... skipped 'live infrastructure not configured'
+test_postgres_schema_and_seed_rows (test_live_integration.TestLiveIntegration.test_postgres_schema_and_seed_rows) ... skipped 'live infrastructure not configured'
+test_redis_keys_ttl_and_command_growth (test_live_integration.TestLiveIntegration.test_redis_keys_ttl_and_command_growth) ... skipped 'live infrastructure not configured'
 test_catalog_search_returns_relevant_audio (test_searchsvc.TestCatalogAndCli.test_catalog_search_returns_relevant_audio) ... ok
 test_cli_prints_json_results (test_searchsvc.TestCatalogAndCli.test_cli_prints_json_results) ... ok
 test_seeded_catalog_is_deterministic_and_synthetic (test_searchsvc.TestCatalogAndCli.test_seeded_catalog_is_deterministic_and_synthetic) ... ok
@@ -60,6 +59,7 @@ test_snapshot_restore_roundtrip_json (test_searchsvc.TestM4IncrementalSnapshotMe
 test_update_document_replaces_text_and_price (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_update_document_replaces_text_and_price) ... ok
 
 ----------------------------------------------------------------------
-Ran 52 tests in 0.196s
+Ran 59 tests in 0.720s
 
-OK
+OK (skipped=5)
+alt_exit=0

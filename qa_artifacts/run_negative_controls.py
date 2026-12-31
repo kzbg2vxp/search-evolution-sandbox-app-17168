@@ -22,6 +22,7 @@ def run_control(patch_path):
     with tempfile.TemporaryDirectory(prefix="negctl-") as tmp:
         shutil.copytree(os.path.join(ROOT, "app"), os.path.join(tmp, "app"))
         shutil.copytree(os.path.join(ROOT, "tests"), os.path.join(tmp, "tests"))
+        shutil.copytree(os.path.join(ROOT, "fixtures"), os.path.join(tmp, "fixtures"))
         applied = subprocess.run(
             [sys.executable,
              os.path.join(ROOT, "solution", "apply_patch.py"), patch_path],

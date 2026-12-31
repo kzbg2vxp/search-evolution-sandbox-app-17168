@@ -4,6 +4,12 @@ solution
 checkpoints
 milestones
 qa_artifacts
+audit
+verification
 docs
+README.md
+task.yaml
+LICENSE_AND_PROVENANCE.md
 __pycache__
 *.pyc
+.ruff_cache

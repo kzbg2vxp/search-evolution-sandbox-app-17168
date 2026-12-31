@@ -1,5 +1,5 @@
 {
-  "milestone_id": "M4",
+  "id": "M4",
   "title": "Incremental updates, snapshots, and evaluation metrics",
   "depends_on": [
     "M2",
@@ -7,10 +7,5 @@
   ],
   "status": "verified",
   "workspace": "app/searchsvc.py",
-  "test_class": "tests.test_searchsvc.TestM4IncrementalSnapshotMetrics",
-  "acceptance": [
-    "Add, update, and tombstone removal take effect immediately",
-    "JSON snapshot restore reproduces search and recommend output",
-    "nDCG, MRR, and recall at k match standard definitions"
-  ]
+  "test_class": "tests.test_searchsvc.TestM4IncrementalSnapshotMetrics"
 }

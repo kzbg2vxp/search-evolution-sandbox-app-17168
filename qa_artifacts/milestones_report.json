@@ -10,39 +10,39 @@
   "milestones": [
     {
       "checkpoint": "checkpoints/m1",
-      "milestone_id": "M1",
+      "id": "M1",
       "status": "pass",
       "test_class": "tests.test_searchsvc.TestM1CoreRanking",
       "tests_run": 12,
       "title": "Core inverted index and BM25 ranking",
-      "wait_ms": 91
+      "wait_ms": 176
     },
     {
       "checkpoint": "checkpoints/m2",
-      "milestone_id": "M2",
+      "id": "M2",
       "status": "pass",
       "test_class": "tests.test_searchsvc.TestM2FiltersAndMatching",
       "tests_run": 12,
       "title": "Faceted filters, prefix matching, and typo tolerance",
-      "wait_ms": 91
+      "wait_ms": 157
     },
     {
       "checkpoint": "checkpoints/m3",
-      "milestone_id": "M3",
+      "id": "M3",
       "status": "pass",
       "test_class": "tests.test_searchsvc.TestM3PersonalizationDiversityExperiments",
       "tests_run": 8,
       "title": "Personalization, diversity caps, and experiment bucketing",
-      "wait_ms": 94
+      "wait_ms": 156
     },
     {
       "checkpoint": "checkpoints/m4",
-      "milestone_id": "M4",
+      "id": "M4",
       "status": "pass",
       "test_class": "tests.test_searchsvc.TestM4IncrementalSnapshotMetrics",
       "tests_run": 13,
       "title": "Incremental updates, snapshots, and evaluation metrics",
-      "wait_ms": 204
+      "wait_ms": 331
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
-  "elapsed_sec": 9.75,
+  "elapsed_sec": 23.87,
   "kill_rate": 1.0,
-  "mutants_killed": 33,
-  "mutants_total": 33,
+  "mutants_killed": 35,
+  "mutants_total": 35,
   "results": [
     {
       "mutant": "title_weight_flat",
       "status": "killed"
     },
     {
-      "mutant": "tag_weight_flat",
+      "mutant": "tag_weight_weak",
       "status": "killed"
     },
     {
@@ -33,7 +33,15 @@
       "status": "killed"
     },
     {
+      "mutant": "prefix_factor_zero",
+      "status": "killed"
+    },
+    {
       "mutant": "typo_factor_full",
+      "status": "killed"
+    },
+    {
+      "mutant": "typo_factor_zero",
       "status": "killed"
     },
     {
@@ -45,11 +53,15 @@
       "status": "killed"
     },
     {
+      "mutant": "exact_factor_weak",
+      "status": "killed"
+    },
+    {
       "mutant": "category_filter_ignored",
       "status": "killed"
     },
     {
-      "mutant": "price_boundary_exclusive",
+      "mutant": "price_filter_ignored",
       "status": "killed"
     },
     {
@@ -69,15 +81,11 @@
       "status": "killed"
     },
     {
-      "mutant": "half_life_inflated",
-      "status": "killed"
-    },
-    {
       "mutant": "tag_affinity_zero",
       "status": "killed"
     },
     {
-      "mutant": "freshness_sign_flip",
+      "mutant": "freshness_ignored",
       "status": "killed"
     },
     {
@@ -129,11 +137,11 @@
       "status": "killed"
     },
     {
-      "mutant": "case_sensitive_tokenize",
+      "mutant": "token_min_length_one",
       "status": "killed"
     },
     {
-      "mutant": "recommend_popularity_flip",
+      "mutant": "recommend_affinity_weak",
       "status": "killed"
     }
   ],

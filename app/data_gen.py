@@ -2,7 +2,8 @@
 
 All data is invented in this file and expanded with a fixed seed, so the
 catalog is byte stable across runs and contains no real products, people, or
-credentials.
+credentials. The generator also produces evaluation queries with known
+relevant categories for offline relevance checks.
 """
 
 import random
@@ -57,6 +58,38 @@ def generate_catalog(count=60):
             "updated_day": rng.randrange(0, 120),
         })
     return {"seed": SEED, "documents": documents}
+
+
+def category_names():
+    return sorted(_CATEGORIES)
+
+
+def category_profile(category):
+    titles, words = _CATEGORIES[category]
+    return {"category": category, "titles": list(titles),
+            "words": list(words)}
+
+
+def generate_queries():
+    """Evaluation queries paired with the category they should surface."""
+    queries = []
+    for category in sorted(_CATEGORIES):
+        titles, words = _CATEGORIES[category]
+        queries.append({"query": titles[0], "category": category})
+        queries.append({"query": "%s %s" % (words[0], words[1]),
+                        "category": category})
+    return queries
+
+
+def catalog_summary(catalog=None):
+    catalog = catalog or generate_catalog()
+    documents = catalog["documents"]
+    per_category = {}
+    for doc in documents:
+        per_category[doc["category"]] = per_category.get(
+            doc["category"], 0) + 1
+    return {"seed": catalog.get("seed"), "documents": len(documents),
+            "categories": dict(sorted(per_category.items()))}
 
 
 if __name__ == "__main__":

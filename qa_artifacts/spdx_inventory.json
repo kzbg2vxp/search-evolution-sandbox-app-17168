@@ -1,6 +1,42 @@
 {
-  "generated_for": "search-evolution-sandbox-app 1.0.0",
+  "generated_for": "search-evolution-sandbox-app 3.0.0",
   "components": [
+    {
+      "name": "pg8000",
+      "version": "1.31.2",
+      "spdx_license": "BSD-3-Clause",
+      "role": "direct PostgreSQL driver pinned in requirements.lock"
+    },
+    {
+      "name": "redis",
+      "version": "5.2.1",
+      "spdx_license": "MIT",
+      "role": "direct Redis client pinned in requirements.lock"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "transitive",
+      "spdx_license": "Apache-2.0 AND BSD-3-Clause",
+      "role": "transitive dependency of pg8000"
+    },
+    {
+      "name": "scramp",
+      "version": "transitive",
+      "spdx_license": "BSD-3-Clause",
+      "role": "transitive dependency of pg8000"
+    },
+    {
+      "name": "asn1crypto",
+      "version": "transitive",
+      "spdx_license": "MIT",
+      "role": "transitive dependency of scramp"
+    },
+    {
+      "name": "async-timeout",
+      "version": "transitive",
+      "spdx_license": "Apache-2.0",
+      "role": "transitive dependency of redis on older Python lines"
+    },
     {
       "name": "python base image",
       "version": "3.12.7-slim-bookworm",
@@ -8,20 +44,28 @@
       "role": "pinned container runtime"
     },
     {
-      "name": "python standard library",
-      "version": "3.12.7",
-      "spdx_license": "PSF-2.0",
-      "role": "all application and test code"
+      "name": "postgres image",
+      "version": "16.4-alpine",
+      "spdx_license": "PostgreSQL",
+      "role": "database service image"
+    },
+    {
+      "name": "redis server image",
+      "version": "7.2.4-alpine",
+      "spdx_license": "BSD-3-Clause",
+      "role": "cache service image"
     },
     {
       "name": "search-evolution-sandbox-app",
-      "version": "1.0.0",
+      "version": "3.0.0",
       "spdx_license": "MIT",
       "role": "task, application, tests, QA artifacts"
     }
   ],
-  "third_party_packages": [],
+  "third_party_packages": [
+    "pg8000==1.31.2",
+    "redis==5.2.1"
+  ],
   "copyleft_components": [],
-  "network_install_steps": [],
-  "notes": "Dockerfile performs no package installation. Provenance and the AI training and evaluation grant are in docs/LICENSE_PROVENANCE.md."
+  "notes": "Provenance and the AI training and evaluation grant are in LICENSE_AND_PROVENANCE.md."
 }

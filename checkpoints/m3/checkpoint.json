@@ -1,16 +1,10 @@
 {
-  "milestone_id": "M3",
+  "id": "M3",
   "title": "Personalization, diversity caps, and experiment bucketing",
   "depends_on": [
-    "M1",
-    "M2"
+    "M1"
   ],
   "status": "verified",
   "workspace": "app/searchsvc.py",
-  "test_class": "tests.test_searchsvc.TestM3PersonalizationDiversityExperiments",
-  "acceptance": [
-    "Decayed category and tag affinity with a fourteen day half life",
-    "Strict per category diversity cap",
-    "Deterministic balanced experiment bucketing and freshness boost"
-  ]
+  "test_class": "tests.test_searchsvc.TestM3PersonalizationDiversityExperiments"
 }

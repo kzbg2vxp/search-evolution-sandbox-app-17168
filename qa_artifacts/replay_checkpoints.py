@@ -1,15 +1,13 @@
 """Milestone and checkpoint replay verification.
 
-Validates that milestones/DAG.json is acyclic, that every milestone has a
-checkpoint directory with state and spec files, and that each milestone test
-class passes against the reference implementation in a temporary copy. With
-no arguments it also refreshes milestones/trace.jsonl and
-qa_artifacts/milestones_report.json from the measured run; token counts in
-the trace are labeled estimates derived from character counts, while
-wait_ms values are measured wall clock durations.
+Validates that milestones/DAG.json is acyclic, that every milestone
+node uses an id and points at an existing checkpoint directory with a
+verify script, and that each milestone test class passes against the
+reference implementation in a temporary copy. With no arguments it
+refreshes qa_artifacts/milestones_report.json from the measured run;
+--check leaves the tracked tree untouched.
 """
 
-import datetime
 import json
 import os
 import re
@@ -52,12 +50,10 @@ def main(argv):
     dag = load_json(os.path.join(ROOT, "milestones", "DAG.json"))
     order = topological_order(dag)
     nodes = {node["id"]: node for node in dag["nodes"]}
-    instruction_chars = os.path.getsize(os.path.join(ROOT, "instruction.md"))
-    trace_rows = []
     report_rows = []
     with tempfile.TemporaryDirectory(prefix="replay-") as tmp:
-        shutil.copytree(os.path.join(ROOT, "app"), os.path.join(tmp, "app"))
-        shutil.copytree(os.path.join(ROOT, "tests"), os.path.join(tmp, "tests"))
+        for name in ("app", "tests", "fixtures"):
+            shutil.copytree(os.path.join(ROOT, name), os.path.join(tmp, name))
         applied = subprocess.run(
             [sys.executable, os.path.join(ROOT, "solution", "apply_patch.py"),
              os.path.join(ROOT, "solution", "reference.patch")],
@@ -69,12 +65,15 @@ def main(argv):
             node = nodes[milestone_id]
             checkpoint_dir = os.path.join(ROOT, node["checkpoint"])
             state = load_json(os.path.join(checkpoint_dir, "checkpoint.json"))
-            assert state["milestone_id"] == milestone_id
+            assert state["id"] == milestone_id
             assert os.path.exists(os.path.join(checkpoint_dir, "spec.md"))
+            assert os.access(os.path.join(checkpoint_dir, "verify.sh"),
+                             os.X_OK)
             start = time.time()
+            env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
             proc = subprocess.run(
-                [sys.executable, "-m", "unittest", node["test_class"]],
-                cwd=tmp, capture_output=True, text=True, timeout=120)
+                [sys.executable, "-B", "-m", "unittest", node["test_class"]],
+                cwd=tmp, capture_output=True, text=True, timeout=120, env=env)
             wait_ms = int(round((time.time() - start) * 1000))
             ran = re.search(r"Ran (\d+) tests", proc.stderr or "")
             passed = proc.returncode == 0
@@ -84,18 +83,8 @@ def main(argv):
             if not passed:
                 print(proc.stderr[-2000:])
                 return 1
-            output_chars = len(proc.stdout) + len(proc.stderr)
-            trace_rows.append({
-                "timestamp": datetime.datetime.now(datetime.timezone.utc)
-                .strftime("%Y-%m-%dT%H:%M:%SZ"),
-                "milestone_id": milestone_id,
-                "wait_ms": wait_ms,
-                "input_tokens": instruction_chars // 4,
-                "output_tokens": max(1, output_chars // 4),
-                "token_source": "estimate_chars_div_4",
-            })
             report_rows.append({
-                "milestone_id": milestone_id,
+                "id": milestone_id,
                 "title": node["title"],
                 "checkpoint": node["checkpoint"],
                 "test_class": node["test_class"],
@@ -106,12 +95,9 @@ def main(argv):
     report = {"dag_order": order, "acyclic": True, "milestones": report_rows,
               "all_pass": True}
     if not check_only:
-        with open(os.path.join(ROOT, "milestones", "trace.jsonl"), "w",
+        with open(os.path.join(ROOT, "qa_artifacts",
+                               "milestones_report.json"), "w",
                   encoding="utf-8") as handle:
-            for row in trace_rows:
-                handle.write(json.dumps(row, sort_keys=True) + "\n")
-        with open(os.path.join(ROOT, "qa_artifacts", "milestones_report.json"),
-                  "w", encoding="utf-8") as handle:
             json.dump(report, handle, indent=2, sort_keys=True)
             handle.write("\n")
     print("MILESTONES_PASS order=%s" % ",".join(order))

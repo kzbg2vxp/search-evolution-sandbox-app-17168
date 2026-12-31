@@ -1,0 +1,13 @@
+{
+  "duplicate_files": [],
+  "duplicate_line_rate": 0.1814,
+  "failures": [],
+  "orphan_modules": 0,
+  "passed": true,
+  "patch_similarity": 0.3006,
+  "sql_files": [
+    "db/init/001_schema.sql"
+  ],
+  "src_bytes": 75513,
+  "src_files": 21
+}

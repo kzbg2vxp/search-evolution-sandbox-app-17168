@@ -1,269 +1,227 @@
 --- a/app/searchsvc.py
 +++ b/app/searchsvc.py
-@@ -1,99 +1,242 @@
--"""Baseline search service.
-+"""Alternative implementation: full scan TF-IDF cosine retrieval.
+@@ -1,46 +1,70 @@
+-"""Search and recommendation service over the synthetic catalog.
++"""Catalog search built on a full scan over weighted term vectors.
  
--This is the shipped starting point: naive substring matching over titles and
--bodies in catalog order. It predates the four requirement rounds described in
--instruction.md and is expected to fail the grading suite.
-+Distinct from the reference approach: documents are stored as weighted term
-+vectors and every query scans the corpus computing cosine similarity against
-+an expanded query vector, instead of walking inverted index postings with
-+BM25. The observable contract from instruction.md is identical.
+-The engine keeps normalized documents in memory, maintains an inverted
+-index for catalog statistics, and answers search and recommendation
+-calls in catalog order. Persistence, caching, and the HTTP front end
+-live in their own modules; the facade helpers at the bottom wire them
+-together for the command line and the container entrypoint.
++Every document is represented once as a sparse vector of field
++weighted term counts. A query becomes a vector over the same
++vocabulary, widened with prefix and one edit neighbours at reduced
++weight, and each candidate is scored by a length damped dot product
++against that query vector. History affinity, freshness, and
++popularity adjust the dot product afterwards. The scan is linear in
++catalog size, which suits the seeded catalog and keeps the scoring
++path easy to audit end to end.
  """
  
- import hashlib
  import math
- import re
-+from collections import Counter, defaultdict
++from collections import Counter
  
--_TOKEN_RE = re.compile(r"[a-z0-9]+")
-+_DROP = {"the", "a", "an", "and", "or", "of", "to", "in", "for", "on", "with"}
-+_WORD = re.compile(r"[a-z0-9]+")
-+_FIELD = (("title", 3.0), ("tags", 2.0), ("body", 1.0))
+ from app import (cache_store, catalog, config, data_gen, diversity,
+                  documents, errors, experiments, filters, http_service,
+                  indexing, metrics, personalization, reporting, scoring,
+                  snapshot, store_db, textnorm)
  
++_FIELD_BOOST = (("title", 4.0), ("tags", 2.5), ("body", 1.0))
++_PREFIX_SHARE = 0.5
++_TYPO_SHARE = 0.35
++
  
  def tokenize(text):
--    return _TOKEN_RE.findall((text or "").lower())
-+    out = []
-+    for piece in _WORD.findall(str(text or "").lower()):
-+        if piece not in _DROP and len(piece) > 1:
-+            out.append(piece)
-+    return out
-+
-+
-+def _levenshtein_at_most_one(left, right):
-+    if left == right:
-+        return True
-+    if abs(len(left) - len(right)) > 1:
-+        return False
-+    # Dynamic programming row, capped early.
-+    previous = list(range(len(right) + 1))
-+    for i, lc in enumerate(left, 1):
-+        current = [i]
-+        for j, rc in enumerate(right, 1):
-+            current.append(min(previous[j] + 1, current[j - 1] + 1,
-+                               previous[j - 1] + (0 if lc == rc else 1)))
-+        if min(current) > 1:
-+            return False
-+        previous = current
-+    return previous[-1] <= 1
+-    return textnorm.split_terms(text, drop_stopwords=False, min_length=1)
++    kept = []
++    for term in textnorm.raw_terms(text):
++        if term in textnorm.STOPWORDS or len(term) < 2:
++            continue
++        kept.append(term)
++    return kept
  
  
  class SearchEngine:
-     def __init__(self, documents=None):
--        self.documents = {}
-+        self._docs = {}
+-    """Catalog search with substring matching and popularity ordering."""
++    """Vector scan engine with decayed affinity and strict caps."""
+ 
+     def __init__(self, documents=None, settings=None):
+         self.settings = settings or config.load_settings()
+         self.documents = {}
+         self.index = indexing.InvertedIndex()
 +        self._vectors = {}
++        self._lengths = {}
          for doc in documents or []:
              self.add_document(doc)
  
-+    @property
-+    def documents(self):
-+        return self._docs
-+
-+    def _vectorize(self, doc):
++    def _vector_for(self, doc):
 +        vector = Counter()
-+        for field, weight in _FIELD:
-+            value = doc.get(field, "")
-+            pieces = value if isinstance(value, list) else [value]
-+            for piece in pieces:
-+                for tok in tokenize(piece):
-+                    vector[tok] += weight
++        for field, boost in _FIELD_BOOST:
++            for term in documents.field_terms(doc)[field]:
++                vector[term] += boost
 +        return vector
 +
      def add_document(self, doc):
--        self.documents[doc["id"]] = dict(doc)
-+        stored = dict(doc)
-+        self._docs[stored["id"]] = stored
-+        self._vectors[stored["id"]] = self._vectorize(stored)
+         entry = documents.normalize_document(doc)
+         self.documents[entry["id"]] = entry
+         self.index.add(entry)
++        self._vectors[entry["id"]] = self._vector_for(entry)
++        self._lengths[entry["id"]] = documents.document_length(entry)
+         return entry["id"]
  
      def remove_document(self, doc_id):
--        # Tombstone bookkeeping only; search does not consult it yet.
+         errors.require_text(doc_id, "doc_id")
 -        if doc_id in self.documents:
--            self.documents[doc_id] = dict(self.documents[doc_id], _removed=True)
-+        self._docs.pop(doc_id, None)
+-            entry = dict(self.documents[doc_id])
+-            entry["_removed"] = True
+-            self.documents[doc_id] = entry
++        self.documents.pop(doc_id, None)
 +        self._vectors.pop(doc_id, None)
++        self._lengths.pop(doc_id, None)
++        self.index.remove(doc_id)
  
      def update_document(self, doc):
--        self.documents[doc["id"]] = dict(doc)
-+        self.add_document(doc)
-+
-+    def _idf_table(self):
-+        df = Counter()
-+        for vector in self._vectors.values():
-+            for term in vector:
-+                df[term] += 1
-+        total = max(1, len(self._docs))
-+        return {term: math.log(1.0 + total / (1.0 + count))
-+                for term, count in df.items()}, df
+         return self.add_document(doc)
+@@ -48,40 +72,100 @@
+     def _active_documents(self):
+         return list(self.documents.values())
  
--    def _passes(self, doc, category, max_price_cents, tags_any):
-+    def _allowed(self, doc, category, max_price_cents, tags_any):
-         if category is not None and doc.get("category") != category:
-             return False
-+        if max_price_cents is not None and doc.get("price_cents", 0) > max_price_cents:
-+            return False
-+        if tags_any and set(doc.get("tags", [])).isdisjoint(tags_any):
-+            return False
-         return True
- 
-+    def _profile(self, user_history, now_day):
-+        cats = defaultdict(float)
-+        tags = defaultdict(float)
-+        seen = set()
-+        for event in user_history or []:
-+            seen.add(event.get("doc_id"))
-+            doc = self._docs.get(event.get("doc_id"))
-+            if doc is None:
-+                continue
-+            weight = 0.5 ** (max(0, now_day - event.get("day", now_day)) / 14.0)
-+            cats[doc.get("category")] += weight
-+            for tag in doc.get("tags", []):
-+                tags[tag] += weight / 2.0
-+        return cats, tags, seen
++    def _query_vector(self, query_terms):
++        vocabulary = self.index.vocabulary()
++        vector = Counter()
++        for term in query_terms:
++            vector[term] += 1.0
++            if len(term) >= 3:
++                for candidate in vocabulary:
++                    if candidate.startswith(term) and candidate != term:
++                        vector[candidate] += _PREFIX_SHARE
++            if len(term) >= 5:
++                for candidate in vocabulary:
++                    if candidate != term and textnorm.within_one_edit(
++                            term, candidate):
++                        vector[candidate] += _TYPO_SHARE
++        return vector
 +
-+    @staticmethod
-+    def _affinity_of(doc, cats, tags):
-+        return cats.get(doc.get("category"), 0.0) + sum(
-+            tags.get(tag, 0.0) for tag in doc.get("tags", []))
-+
-+    @staticmethod
-+    def _fresh(doc, now_day):
-+        return 1.0 + 0.1 * math.exp(-max(0, now_day - doc.get("updated_day", 0)) / 30.0)
-+
-+    def _expand(self, tokens, vocabulary):
-+        expanded = {}
-+        for token in tokens:
-+            for term in vocabulary:
-+                if term == token:
-+                    factor = 1.0
-+                elif len(token) >= 3 and term.startswith(token):
-+                    factor = 0.6
-+                elif len(token) >= 5 and _levenshtein_at_most_one(token, term):
-+                    factor = 0.4
-+                else:
-+                    continue
-+                expanded[term] = max(expanded.get(term, 0.0), factor)
-+        return expanded
++    def _idf(self, term):
++        total = max(1, len(self.documents))
++        df = self.index.document_frequency(term)
++        return math.log((total + 1.0) / (df + 1.0)) + 1.0
 +
      def search(self, query, limit=10, category=None, max_price_cents=None,
-                tags_any=None, user_history=None, now_day=0, diversity_cap=None):
--        if limit is None or limit <= 0:
-+        if not limit or limit <= 0:
+                tags_any=None, user_history=None, now_day=0,
+                diversity_cap=None):
+         limit = config.clamp_limit(limit, self.settings)
+         if limit <= 0:
              return []
 -        needle = (query or "").strip().lower()
--        results = []
--        for doc in self.documents.values():
--            if not self._passes(doc, category, max_price_cents, tags_any):
-+        pool = [doc for doc in self._docs.values()
-+                if self._allowed(doc, category, max_price_cents, tags_any)]
-+        tokens = tokenize(query)
-+        if not tokens:
-+            ranked = sorted(pool, key=lambda d: (-d.get("popularity", 0), d["id"]))
-+            return self._emit([(d, float(d.get("popularity", 0))) for d in ranked],
-+                              limit, diversity_cap)
-+        idf, _df = self._idf_table()
-+        expanded = self._expand(tokens, idf.keys())
-+        query_vec = {term: factor * idf[term] for term, factor in expanded.items()}
-+        query_norm = math.sqrt(sum(v * v for v in query_vec.values())) or 1.0
-+        cats, tags, _seen = self._profile(user_history, now_day)
+-        ranked = []
+-        for doc in self._active_documents():
+-            if not filters.passes_category(doc, category):
++        pool = [doc for doc in self._active_documents()
++                if filters.passes_filters(doc, category, max_price_cents,
++                                          tags_any)]
++        terms = []
++        for term in tokenize(query):
++            if term not in terms:
++                terms.append(term)
++        if not terms:
++            pool.sort(key=lambda doc: (-doc.get("popularity", 0), doc["id"]))
++            pairs = [(float(doc.get("popularity", 0)), doc) for doc in pool]
++            return [documents.public_row(doc, score) for score, doc in
++                    diversity.cap_by_category(pairs, diversity_cap, limit)]
++        cat_aff, tag_aff = personalization.affinity_maps(
++            user_history, self.documents, now_day, 14.0)
++        qvector = self._query_vector(terms)
 +        scored = []
 +        for doc in pool:
 +            vector = self._vectors[doc["id"]]
 +            dot = 0.0
-+            for term, qweight in query_vec.items():
-+                if term in vector:
-+                    dot += qweight * (1.0 + math.log(vector[term])) * idf[term]
++            for term, qweight in qvector.items():
++                count = vector.get(term, 0.0)
++                if count:
++                    dot += qweight * self._idf(term) * math.log1p(count)
 +            if dot <= 0:
                  continue
--            haystack = (doc.get("title", "") + " " + doc.get("body", "")).lower()
+-            haystack = (doc.get("title", "") + " "
+-                        + doc.get("body", "")).lower()
 -            if needle and needle not in haystack:
-+            doc_norm = math.sqrt(sum(((1.0 + math.log(w)) * idf[t]) ** 2
-+                                     for t, w in vector.items())) or 1.0
-+            base = dot / (query_norm * doc_norm)
-+            personal = 1.0 + 0.25 * min(self._affinity_of(doc, cats, tags), 3.0)
-+            score = (base * self._fresh(doc, now_day) * personal
-+                     + 0.005 * math.log1p(doc.get("popularity", 0)))
-+            scored.append((doc, score))
-+        scored.sort(key=lambda pair: (-pair[1], -pair[0].get("popularity", 0),
-+                                      pair[0]["id"]))
-+        return self._emit(scored, limit, diversity_cap)
-+
-+    @staticmethod
-+    def _emit(scored, limit, diversity_cap):
-+        out = []
-+        counts = Counter()
-+        for doc, score in scored:
-+            if len(out) >= limit:
-+                break
-+            if diversity_cap is not None and counts[doc.get("category")] >= diversity_cap:
-                 continue
--            results.append({"id": doc["id"], "score": 1.0,
--                            "category": doc.get("category")})
--        return results[:limit]
-+            counts[doc.get("category")] += 1
-+            out.append({"id": doc["id"], "score": float(score),
-+                        "category": doc.get("category")})
-+        return out
+-                continue
+-            ranked.append((1.0, doc))
+-        shaped = diversity.cap_by_category(ranked, None, limit)
+-        return [documents.public_row(doc, score) for score, doc in shaped]
++            damped = dot / (1.0 + 0.15 * math.log1p(
++                self._lengths.get(doc["id"], 0)))
++            affinity = personalization.affinity_for(
++                doc, cat_aff, tag_aff, category_weight=1.0, tag_weight=0.6)
++            age = max(0.0, float(now_day) - float(doc.get("updated_day", 0)))
++            adjusted = damped
++            adjusted *= 1.0 + 0.015 * math.log1p(doc.get("popularity", 0))
++            adjusted *= 1.0 + 0.05 * math.exp(-age / 60.0)
++            adjusted *= 1.0 + 0.35 * min(affinity, 4.0)
++            scored.append((adjusted, doc))
++        scored.sort(key=lambda pair: (-pair[0],
++                                      -pair[1].get("popularity", 0),
++                                      pair[1]["id"]))
++        return [documents.public_row(doc, score) for score, doc in
++                diversity.cap_by_category(scored, diversity_cap, limit)]
  
      def recommend(self, user_history=None, limit=10, now_day=0):
--        if limit is None or limit <= 0:
-+        if not limit or limit <= 0:
+         limit = config.clamp_limit(limit, self.settings)
+         if limit <= 0:
              return []
--        ordered = sorted(self.documents.values(),
--                         key=lambda d: (-d.get("popularity", 0), d["id"]))
--        return [{"id": d["id"], "score": float(d.get("popularity", 0)),
--                 "category": d.get("category")} for d in ordered[:limit]]
-+        cats, tags, seen = self._profile(user_history, now_day)
-+        scored = []
-+        for doc in self._docs.values():
+-        ordered = sorted(self._active_documents(),
+-                         key=documents.sort_key_popularity)
+-        return [documents.public_row(doc, float(doc.get("popularity", 0)))
+-                for doc in ordered[:limit]]
++        seen = personalization.seen_document_ids(user_history)
++        cat_aff, tag_aff = personalization.affinity_maps(
++            user_history, self.documents, now_day, 14.0)
++        rows = []
++        for doc in self._active_documents():
 +            if doc["id"] in seen:
 +                continue
-+            score = (self._affinity_of(doc, cats, tags)
-+                     + 0.01 * math.log1p(doc.get("popularity", 0))
-+                     + 0.001 * self._fresh(doc, now_day))
-+            scored.append((doc, score))
-+        scored.sort(key=lambda pair: (-pair[1], -pair[0].get("popularity", 0),
-+                                      pair[0]["id"]))
-+        return self._emit(scored, limit, None)
++            affinity = personalization.affinity_for(doc, cat_aff, tag_aff)
++            if cat_aff or tag_aff:
++                value = 6.0 * affinity + 0.03 * math.log1p(
++                    doc.get("popularity", 0))
++            else:
++                value = float(doc.get("popularity", 0))
++            rows.append((value, doc))
++        rows.sort(key=lambda pair: (-pair[0],
++                                    -pair[1].get("popularity", 0),
++                                    pair[1]["id"]))
++        return [documents.public_row(doc, score)
++                for score, doc in rows[:limit]]
  
      def snapshot(self):
--        return {"version": 1,
--                "documents": [dict(d) for d in self.documents.values()]}
-+        return {"version": 2,
-+                "documents": [dict(self._docs[key]) for key in sorted(self._docs)]}
+-        entries = []
+-        for doc in self.documents.values():
+-            entry = {key: doc.get(key) for key in documents.DOCUMENT_FIELDS}
+-            entries.append(entry)
+-        return snapshot.encode_state(entries)
++        return snapshot.encode_state(list(self.documents.values()))
  
      @classmethod
      def restore(cls, state):
--        return cls(state.get("documents", []))
-+        engine = cls()
-+        for doc in state.get("documents", []):
-+            engine.add_document(doc)
-+        return engine
- 
- 
- def ab_variant(user_id, experiment):
--    digest = hashlib.sha256(("%s:%s" % (experiment, user_id)).encode()).hexdigest()
--    return "treatment" if int(digest[:8], 16) % 2 == 0 else "control"
-+    raw = hashlib.sha256(("%s|%s" % (experiment, user_id)).encode()).digest()
-+    return "treatment" if raw[0] % 2 == 0 else "control"
- 
- 
+@@ -109,28 +193,41 @@
  def ndcg(ranked_ids, gains, k):
      if not gains or k <= 0:
          return 0.0
 -    dcg = sum(gains.get(doc_id, 0.0) for doc_id in ranked_ids[:k])
--    ideal = sum(sorted(gains.values(), reverse=True)[:k])
--    return dcg / ideal if ideal else 0.0
-+    ideal_gains = sorted(gains.values(), reverse=True)[:k]
-+    idcg = sum(g / math.log2(i + 2) for i, g in enumerate(ideal_gains))
-+    if idcg == 0:
-+        return 0.0
-+    dcg = sum(gains.get(d, 0.0) / math.log2(i + 2)
-+              for i, d in enumerate(ranked_ids[:k]))
-+    return dcg / idcg
+-    ideal = sum(metrics.ideal_gain_order(gains)[:k])
+-    return metrics.clamp01(dcg / ideal) if ideal else 0.0
++    actual = 0.0
++    rank = 0
++    for doc_id in ranked_ids[:k]:
++        actual += gains.get(doc_id, 0.0) / math.log2(rank + 2)
++        rank += 1
++    best = 0.0
++    rank = 0
++    for gain in sorted(gains.values(), reverse=True)[:k]:
++        best += gain / math.log2(rank + 2)
++        rank += 1
++    return metrics.clamp01(actual / best) if best else 0.0
  
  
  def mrr(ranked_ids, relevant):
@@ -272,9 +230,11 @@
 -        if doc_id in relevant:
 -            return 1.0 / index if index else 1.0
 +    wanted = set(relevant)
-+    for position, doc_id in enumerate(ranked_ids, 1):
++    position = 1
++    for doc_id in ranked_ids:
 +        if doc_id in wanted:
 +            return 1.0 / position
++        position += 1
      return 0.0
  
  
@@ -285,4 +245,23 @@
 +    if not wanted or k <= 0:
          return 0.0
 -    return len(set(ranked_ids[:k]) & relevant) / max(1, k)
-+    return len(wanted.intersection(ranked_ids[:k])) / len(wanted)
++    found = 0
++    for doc_id in set(ranked_ids[:k]):
++        if doc_id in wanted:
++            found += 1
++    return found / len(wanted)
+ 
+ 
+ def build_engine(settings=None):
+-    """Engine over stored documents, seeding the store when empty."""
+     settings = settings or config.load_settings()
+     store = store_db.DocumentStore(settings)
+     store.ensure_schema()
+@@ -160,7 +257,6 @@
+ 
+ 
+ def evaluate_queries(engine=None, now_day=120):
+-    """Offline relevance summary over the generated query set."""
+     engine = engine or SearchEngine(data_gen.generate_catalog()["documents"])
+     by_id = documents.documents_by_id(engine._active_documents())
+     per_query = {}

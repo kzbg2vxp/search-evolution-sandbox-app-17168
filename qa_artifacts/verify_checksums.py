@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify qa_artifacts/checksums.sha256 with the standard library only.
+"""Verify qa_artifacts/checksums.sha256 with the Python standard library.
 
 Replaces the external sha256sum command so the full verification path
 runs inside a bare python:3.12-slim container. Each manifest line is

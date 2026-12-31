@@ -1,0 +1,10 @@
+{
+  "components": 10,
+  "copyleft_hits": [],
+  "failures": [],
+  "passed": true,
+  "third_party_packages": [
+    "pg8000==1.31.2",
+    "redis==5.2.1"
+  ]
+}

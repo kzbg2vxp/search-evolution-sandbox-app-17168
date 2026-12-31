@@ -1,24 +1,20 @@
 --- a/app/searchsvc.py
 +++ b/app/searchsvc.py
-@@ -42,17 +42,10 @@
-                tags_any=None, user_history=None, now_day=0, diversity_cap=None):
-         if limit is None or limit <= 0:
+@@ -54,7 +54,7 @@
+         limit = config.clamp_limit(limit, self.settings)
+         if limit <= 0:
              return []
 -        needle = (query or "").strip().lower()
--        results = []
--        for doc in self.documents.values():
--            if not self._passes(doc, category, max_price_cents, tags_any):
--                continue
--            haystack = (doc.get("title", "") + " " + doc.get("body", "")).lower()
--            if needle and needle not in haystack:
--                continue
--            results.append({"id": doc["id"], "score": 1.0,
--                            "category": doc.get("category")})
--        return results[:limit]
-+        ordered = sorted(self.documents.values(),
-+                         key=lambda d: (-d.get("popularity", 0), d["id"]))
-+        return [{"id": d["id"], "score": float(d.get("popularity", 0)),
-+                 "category": d.get("category")} for d in ordered[:limit]]
++        needle = ""
+         ranked = []
+         for doc in self._active_documents():
+             if not filters.passes_category(doc, category):
+@@ -63,7 +63,7 @@
+                         + doc.get("body", "")).lower()
+             if needle and needle not in haystack:
+                 continue
+-            ranked.append((1.0, doc))
++            ranked.append((float(doc.get("popularity", 0)), doc))
+         shaped = diversity.cap_by_category(ranked, None, limit)
+         return [documents.public_row(doc, score) for score, doc in shaped]
  
-     def recommend(self, user_history=None, limit=10, now_day=0):
-         if limit is None or limit <= 0:

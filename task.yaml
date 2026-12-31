@@ -1,6 +1,6 @@
 name: search-evolution-sandbox-app
-version: 1.0.0
-description: Multi round evolution of a search and recommendation service, from core ranking to personalization, incremental indexing, and offline evaluation.
+version: 3.0.0
+description: Multi round evolution of a search and recommendation service, from core ranking to personalization, incremental indexing, offline evaluation, and live PostgreSQL, Redis, and HTTP serving.
 difficulty: hard
 category: search-and-recommendation
 timeout_sec: 7200
@@ -10,13 +10,22 @@ resources:
   storage_mb: 1024
 environment:
   base_image: python:3.12.7-slim-bookworm
-  network: none
+  compose_file: docker-compose.yml
+  services:
+    - db
+    - cache
+    - api
+    - solve
+    - verify
+  network: internal
   workspace: /app/app
 verifier:
-  tests_dir: /tests
-  entrypoint: python3 -m unittest discover -s tests -v
+  tests_dir: tests
+  entrypoint: python3 -B -m unittest discover -s tests -v
+  live_entrypoint: docker compose run --rm verify
 solution:
-  solve_script: /solution/solve.sh
+  solve_script: solution/solve.sh
+  alt_switch: ALT=1
 milestones:
   - id: M1
     title: Core inverted index and BM25 ranking

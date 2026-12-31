@@ -1,16 +1,141 @@
 services:
+  db:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_DB: search_lab
+      POSTGRES_USER: search_lab
+      POSTGRES_PASSWORD: search_lab_pw
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U search_lab -d search_lab"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 10s
+    networks:
+      - search_internal
+    mem_limit: 512m
+    cpus: 1.0
+  cache:
+    image: redis:7.2.4-alpine
+    command: ["redis-server", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-h", "127.0.0.1", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 5s
+    networks:
+      - search_internal
+    mem_limit: 256m
+    cpus: 0.5
+  api:
+    build:
+      context: .
+      pull: false
+    image: search-evolution-sandbox-app:3.0.0
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      PYTHONPATH: /app
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: search_lab
+      PGPASSWORD: search_lab_pw
+      PGDATABASE: search_lab
+      REDIS_HOST: cache
+      REDIS_PORT: "6379"
+      HTTP_HOST: 0.0.0.0
+      HTTP_PORT: "8080"
+      FIXTURES_DIR: /app/fixtures
+    volumes:
+      - ./app:/app/app:ro
+      - ./fixtures:/app/fixtures:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-B", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 24
+      start_period: 15s
+    networks:
+      - search_internal
+    mem_limit: 512m
+    cpus: 1.0
   solve:
     build:
       context: .
-      dockerfile: Dockerfile
-    image: search-evolution-sandbox-app:1.0.0
-    network_mode: none
-    read_only: true
-    cap_drop:
-      - ALL
-    security_opt:
-      - no-new-privileges:true
+      pull: false
+    image: search-evolution-sandbox-app:3.0.0
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+      PYTHONPATH: /app
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: search_lab
+      PGPASSWORD: search_lab_pw
+      PGDATABASE: search_lab
+      REDIS_HOST: cache
+      REDIS_PORT: "6379"
+      FIXTURES_DIR: /app/fixtures
     volumes:
-      - ./app:/app/app:rw
+      - ./app:/app/app
+    command: ["sleep", "infinity"]
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    networks:
+      - search_internal
+    mem_limit: 512m
+    cpus: 1.0
+  verify:
+    build:
+      context: .
+      pull: false
+    image: search-evolution-sandbox-app:3.0.0
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app:/verify_tests
+      - PGHOST=db
+      - PGPORT=5432
+      - PGUSER=search_lab
+      - PGPASSWORD=search_lab_pw
+      - PGDATABASE=search_lab
+      - REDIS_HOST=cache
+      - REDIS_PORT=6379
+      - API_BASE_URL=http://api:8080
+      - REQUIRE_LIVE_INFRA=1
+      - FIXTURES_DIR=/app/fixtures
+    volumes:
+      - ./app:/app/app:ro
+      - ./tests:/verify_tests:ro
+      - ./fixtures:/app/fixtures:ro
+      - ./db:/app/db:ro
     working_dir: /app
-    command: ["python3", "-m", "app.cli", "wireless headphones"]
+    command: ["python3", "-B", "-m", "unittest", "discover", "-s", "/verify_tests", "-v"]
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    networks:
+      - search_internal
+    mem_limit: 512m
+    cpus: 1.0
+networks:
+  search_internal:
+    driver: bridge
+    internal: true

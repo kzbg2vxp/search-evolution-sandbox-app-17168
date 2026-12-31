@@ -1,11 +1,11 @@
 # Search and Recommendation Service: Four Rounds of Evolution
 
-You maintain a small search and recommendation service in `app/`. The shipped
-baseline only does naive title substring matching. Across four rounds the
-product requirements grew, and the service must now satisfy all of them at
-once. Implement the behavior in `app/searchsvc.py` using only the Python
-standard library. Do not read anything outside `app/` at runtime, do not use
-the network, and keep every result deterministic.
+You maintain a search and recommendation service in `app/`. The shipped
+baseline does naive substring matching in catalog order. Across four rounds
+the product requirements grew, and the service must now satisfy all of them
+at once. Implement the behavior in `app/searchsvc.py`, keeping the public
+API and the persistence and HTTP layers working. Every result must stay
+deterministic for a fixed catalog and history.
 
 ## Public API
 
@@ -84,11 +84,43 @@ A document is a dict with keys `id`, `title`, `body`, `category`, `tags`
    and recall of the relevant set within the top k. Empty relevance yields
    0.0 for every metric.
 
+## Live infrastructure contract
+
+The compose stack runs five services on one internal bridge network. The
+`db` service is PostgreSQL 16.4 and initializes from the single script in
+`db/init/`. The `cache` service is Redis 7.2.4. The `api` service serves
+HTTP on port 8080 with the `app/` source bind mounted read only over the
+image copy, so the code under review is the code that answers. The `solve`
+service mounts only the `app/` workspace. The `verify` service runs the
+test suite directly against the mounted source with `REQUIRE_LIVE_INFRA=1`.
+
+Drivers are pinned in `requirements.lock` and installed in the image:
+`pg8000==1.31.2` for PostgreSQL and `redis==5.2.1` for Redis. When
+`PGHOST` is set, documents persist through the real pg8000 driver into the
+`search_documents` table with the full payload as jsonb. When `REDIS_HOST`
+is set, search results are cached with real Redis setex calls and the
+category index is a real Redis set. Without those variables the same code
+paths keep state in process memory for offline unit runs.
+
+HTTP endpoints exposed by the api service:
+
+1. `GET /health` reports database and cache health, probing PostgreSQL
+   with SELECT 1 and Redis with PING, plus the stored document count.
+2. `GET /search?q=...&limit=...&category=...` returns ranked results and
+   writes them through the result cache.
+3. `GET /recommend?limit=...` returns recommendation rows.
+4. `GET /documents` lists stored documents and cached categories.
+5. `POST /documents` upserts one document object and invalidates cached
+   results. The next search must see the write.
+6. `DELETE /documents/<id>` removes one document. The next search must
+   not return it.
+
 ## Constraints
 
-1. Standard library only. No network, no file reads outside the workspace, no
-   randomness without a fixed seed, no hardcoded document ids or answers.
-2. The container build must work offline from the pinned base image. Do not
-   add package installation steps.
-3. Keep the CLI in `app/cli.py` working: it loads `app/catalog.json` and
-   prints JSON search results for a query argument.
+1. Use the pinned drivers for database and cache access. Do not add other
+   third party packages, and keep every result deterministic.
+2. Keep the CLI in `app/cli.py` working: it loads the seeded catalog from
+   `fixtures/catalog_seed.json` and prints JSON search results for a query
+   argument. The `--serve` flag starts the HTTP service.
+3. Do not hardcode catalog document ids or answers. Ranking must generalize
+   to documents added at runtime through the API or the HTTP endpoints.
