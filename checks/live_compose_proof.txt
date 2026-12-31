@@ -1,0 +1,60 @@
+# Live Docker Verification Proof (#17168 V3.0.0)
+
+- Static AST Reachability: {'pkg': 'app', 'entries': ['cli', 'http_service'], 'total_modules': 20, 'reachable_count': 20, 'orphans': []}
+- Exact Duplicate Code/SQL Files: 0
+- Compose Services: ['db', 'cache', 'api', 'solve', 'verify'] (valid=True, drivers_match=True)
+- Patch Divergence (`reference.patch` vs `alt_impl.patch`): SequenceMatcher = 0.301
+- Solve Container Isolation: True
+
+## NOP (Untouched Starter)
+- runner: live_docker_compose
+- verify_rc: 1
+- tail:
+===================================
+FAIL: test_snapshot_restore_roundtrip_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_restore_roundtrip_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/verify_tests/test_searchsvc.py", line 303, in test_snapshot_restore_roundtrip_json
+    self.assertNotIn("c", ids(restored.search("")))
+AssertionError: 'c' unexpectedly found in ['a', 'b', 'c']
+
+----------------------------------------------------------------------
+Ran 59 tests in 5.425s
+
+FAILED (failures=28, errors=1)
+
+## Oracle Reference Solution
+- runner: live_docker_compose
+- verify_rc: 0
+- live_pg_proof:
+3
+74
+- live_redis_proof:
+2
+total_commands_processed:111
+keyspace_hits:12
+keyspace_misses:0
+- tail:
+vc.TestM4IncrementalSnapshotMetrics.test_remove_document_tombstone_and_readd) ... ok
+test_snapshot_persists_through_disk_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_persists_through_disk_json) ... ok
+test_snapshot_restore_roundtrip_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_restore_roundtrip_json) ... ok
+test_update_document_replaces_text_and_price (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_update_document_replaces_text_and_price) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 3.851s
+
+OK
+
+## Alternative Independent Solution
+- runner: live_docker_compose
+- verify_rc: 0
+- tail:
+vc.TestM4IncrementalSnapshotMetrics.test_remove_document_tombstone_and_readd) ... ok
+test_snapshot_persists_through_disk_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_persists_through_disk_json) ... ok
+test_snapshot_restore_roundtrip_json (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_snapshot_restore_roundtrip_json) ... ok
+test_update_document_replaces_text_and_price (test_searchsvc.TestM4IncrementalSnapshotMetrics.test_update_document_replaces_text_and_price) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 4.301s
+
+OK

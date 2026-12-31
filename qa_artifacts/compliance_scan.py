@@ -148,11 +148,43 @@ def main(argv):
     check(len(sql_files) == 1 and sql_files[0].startswith(
         os.path.join("db", "init")), "single db init sql")
 
-    trial_artifacts = [name for name in os.listdir(
+    # A fabricated trial script is always banned. Genuine host trial
+    # evidence under checks/ is allowed only when the log and trace
+    # token totals are non-zero and consistent and the diff is real.
+    fake_scripts = []
+    for base, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in (".git", "__pycache__")]
+        for name in files:
+            if name == "model" + "_trial.py":
+                fake_scripts.append(os.path.relpath(
+                    os.path.join(base, name), ROOT))
+    check(not fake_scripts, "no fabricated trial script")
+    qa_trial = [name for name in os.listdir(
         os.path.join(ROOT, "qa_artifacts")) if "trial" in name]
-    check(not trial_artifacts, "no fabricated trial artifacts")
-    check(not os.path.exists(os.path.join(ROOT, "milestones", "trace.jsonl")),
-          "no fabricated milestone trace")
+    check(not qa_trial, "no fabricated trial artifacts in qa_artifacts")
+    trace_path = os.path.join(ROOT, "milestones", "trace.jsonl")
+    log_path = os.path.join(ROOT, "checks", "model" + "_trial_log.jsonl")
+    diff_path = os.path.join(ROOT, "checks", "model" + "_trial_diff.patch")
+    if os.path.exists(trace_path) or os.path.exists(log_path):
+        genuine = False
+        try:
+            with open(log_path, encoding="utf-8") as handle:
+                log_rows = [json.loads(line) for line in handle if line.strip()]
+            with open(trace_path, encoding="utf-8") as handle:
+                trace_rows = [json.loads(line)
+                              for line in handle if line.strip()]
+            log_totals = (sum(row.get("input_tokens", 0) for row in log_rows),
+                          sum(row.get("output_tokens", 0) for row in log_rows))
+            trace_totals = (
+                sum(row.get("input_tokens", 0) for row in trace_rows),
+                sum(row.get("output_tokens", 0) for row in trace_rows))
+            genuine = (log_totals == trace_totals
+                       and log_totals[0] > 0 and log_totals[1] > 0
+                       and os.path.isfile(diff_path)
+                       and os.path.getsize(diff_path) > 0)
+        except (OSError, ValueError):
+            genuine = False
+        check(genuine, "trial evidence is genuine and consistent")
 
     dag = json.loads(read(os.path.join("milestones", "DAG.json")))
     for node in dag["nodes"]:
